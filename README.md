@@ -1,8 +1,12 @@
 # Scalar normalization in classical–quantum gravity
 
-**Author-review draft · Haotian Zhou, Independent Researcher**
+**Research Note v0.1 · December 2026 · Haotian Zhou, Independent Researcher**
 
-[Read the paper](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Research discussion](DISCUSSION.md) · [Methods and review](METHODS.md)
+This preliminary note shares the derivations and computational checks for independent scrutiny. The author has completed an internal scientific review. The note has not undergone external peer review. A fuller manuscript is planned, with a broader literature review and further discussion of the physical implications.
+
+[Comments, corrections and independent checks are welcome.](https://github.com/Taiantuia/cq-gravity-normalization/issues)
+
+[Read the research note](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Research discussion](DISCUSSION.md) · [Methods and review](METHODS.md)
 
 Can a common scalar make the total probability equal to one for every input state? We test a specific way of discretizing a classical–quantum path integral. The Einstein–matter example uses four regulated scalar fields, ordinary matter endpoints and a squared Einstein residual.
 
@@ -52,4 +56,4 @@ The bibliography is embedded. Build products go to `build/`. To check the distri
 
 ## Use and attribution
 
-The code is available under the [MIT License](LICENSES/MIT.txt). The research notes, discussion, methods and reviews are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The manuscript and its LaTeX source are excluded from both licenses and remain under author review. See [rights and attribution](RIGHTS.md) for the scope of each license.
+The code is available under the [MIT License](LICENSES/MIT.txt). The research notes, discussion, methods and reviews are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The manuscript PDF and LaTeX source are excluded from both licenses. The author reserves all rights to these two files. See [rights and attribution](RIGHTS.md) for the scope of each license.
