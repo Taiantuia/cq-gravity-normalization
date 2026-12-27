@@ -7,11 +7,11 @@
 \title{Scalar normalization of derivative-dependent classical--quantum path integrals with an Einstein--matter application}
 \author{Haotian Zhou\\
 \small Independent Researcher}
-\date{Research Note v0.2.1 \enspace$\cdot$\enspace 27 December 2026}
+\date{Research Note v0.4 \enspace$\cdot$\enspace 27 December 2026}
 \hypersetup{hidelinks,
   pdfauthor={Haotian Zhou},
   pdftitle={Scalar normalization of derivative-dependent classical-quantum path integrals with an Einstein-matter application},
-  pdfsubject={Research Note v0.2.1, 27 December 2026}}
+  pdfsubject={Research Note v0.4, 27 December 2026}}
 \begin{document}
 \lefthyphenmin=3
 \righthyphenmin=3
@@ -23,50 +23,91 @@ Can positive weights on metric histories normalize a classical--quantum path int
 
 \section{Normalization before conditioning}\label{sec:intro}
 
-Suppose the initial metric and extrinsic curvature have been specified.
-Two matter preparations give the same energy and momentum densities
-in expectation. They therefore give the same right-hand sides in
-the \emph{mean} initial Einstein constraints. A stochastic theory can
-assign different probabilities to individual metric histories for the
-two preparations. Can the \emph{sum} of those probabilities also
-depend on the preparation?
+Toss a fair coin to choose between two matter preparations. Store
+the result in a register that takes no further part in the dynamics.
+Let the matter interact with a classical metric and discard the
+entire metric record. A particular metric history may be much
+more probable for one preparation than for the other. After summing
+over all histories, the two labels in the register must still be
+equally probable. We use this requirement to test a path integral
+for classical gravity coupled to quantum matter.
 
-For a normalized instrument the answer is no \cite{ozawa}. Let $u$ label the classical
-record of a time step, $K_u$ its quantum amplitude and $\mu$ a positive
-reference measure independent of the input. The integrated effect and
-total weight are
+Let $K_u$ denote the quantum amplitude for a classical record $u$
+during one time step and $\mu$ a positive reference measure
+independent of the preparation. For an instrument with one amplitude
+per record, the integrated effect $E$ and total weight $T_\rho$ obey
 \begin{equation}\label{eq:completeness}
  E=\int K_u^*K_u\,d\mu(u),\qquad
  T_\rho=\tr(\rho E),\qquad E=I
  \quad\text{for a normalized instrument}.
 \end{equation}
-The effect identity may be read as an equality of forms on the admitted inputs.
-Factorization gives a completely positive map at each record wherever
-the amplitudes are defined. Completeness tests the sum over records
-\cite{mensky,phase}. For equally likely preparations labelled $\pm$, the
-bare output blocks have traces $T_\pm/2$. Normalizing the joint
-output changes the label probabilities to $T_\pm/(T_++T_-)$ even
-without selecting a record. Normalizing each block separately and
-restoring the priors preserves them but generally makes the state
-map nonlinear.
+The identity expresses trace preservation \cite{ozawa} and may
+be read as an equality of forms on the admitted inputs. At fixed
+classical input it is the hybrid Kraus condition for one amplitude
+per record \cite{postquantum,hybrid}. Factorization gives a completely
+positive map at each record wherever the amplitudes are defined.
+Completeness requires the integral in Eq.~\eqref{eq:completeness}
+\cite{mensky,phase}.
 
-We study the saturated Einstein--matter coupling proposed by
-Oppenheim and Weller-Davies \cite{owd}. We keep the ordinary
-configuration endpoints of the matter fields, evaluate their
-velocities on short intervals, and allow arbitrary positive scalar
-weights on a specified set of metric records. The resulting test
-fixes the two initial states \emph{before} the record law. At time
-step $\epsilon$, their total weights satisfy
+If the two total weights $T_\pm$ are positive,
+normalizing the joint output by its trace assigns the $+$ label
+probability $p_+=T_+/(T_++T_-)$. The smallest worst-case error
+achievable by a common scalar equals twice the absolute bias.
+\[
+ 2\big|p_+-\tfrac12\big|
+ =\frac{|T_+-T_-|}{T_++T_-}
+ =\inf_{b>0}\max_{\sigma=\pm}|bT_\sigma-1|.
+\]
+The optimum balances the two errors. Normalizing the outputs
+separately and restoring the priors preserves the label distribution
+but generally makes the state map nonlinear. In continuous measurement
+with feedback, one normalizes the state \emph{conditional} on a
+signal whose probability law is already specified \cite{tilloy}.
+Here the question is whether the amplitudes and reference measure
+together define a probability law for every input.
+
+\subsection{The gravitational test}
+We examine the saturated Einstein--matter coupling of Oppenheim
+and Weller-Davies \cite{owd}. On the initial hypersurface the
+metric and extrinsic curvature fix the normal and mixed components
+of the Einstein tensor. The spatial components also depend on
+metric accelerations. With the initial geometry fixed, can a
+choice of weights for those spatial records make the total
+probability unity for every matter preparation with the same
+mean energy and momentum densities?
+
+For the direct time slice of Section~\ref{sec:first}, the answer
+is negative. Fix the spatial regulator, a nonempty compact set
+of rescaled records and a DeWitt parameter $\beta<1/4$.
+For four scalar fields under the hypotheses of
+Theorem~\ref{thm:main}, we choose the initial geometry and
+two preparations \emph{before} choosing either the step
+$\epsilon$ or the record measure. They have identical mean
+energy density and zero mean current at each spatial point.
+For every sufficiently small step and every finite nonzero
+positive scalar measure on that set, even one varying with the step,
 \begin{equation}\label{eq:headline}
  \inf_{b>0}\max_{\sigma=\pm}|bT_\sigma-1|
        \ \ge\ C\sqrt{\epsilon},\qquad C>0 .
 \end{equation}
-Theorem~\ref{thm:cap} proves this even when the states have
-identical diagonal blocks in every total-energy eigenspace,
-including degeneracies. Their relative phases between different energies differ.
-Their pressures can differ too. A record sensitive to pressure may
-distinguish them. Equation~\eqref{eq:headline} concerns the total
-weight after \emph{all} records have been summed.
+Equivalently, joint normalization would bias the untouched
+label by at least $C\sqrt{\epsilon}/2$. The states may depend
+on the regulator and the support bound. Neither adjusting the
+weights within that support nor including correlations among
+spatial cells can remove the bias.
+
+With quadratic lower confinement, Theorem~\ref{thm:cap} gives
+two orthogonal pure states below a common finite energy cutoff.
+They differ only by relative phases between energy eigenspaces.
+Even a measurement resolving degeneracies gives the same outcome
+probabilities on the two states if its effects commute with the
+total energy. Their pressures can differ. The metric could
+therefore carry information about the preparation. The puzzle
+is why the difference survives the sum over \emph{all} records.
+Section~\ref{sec:physical} locates its source. For this pair the
+completed spatial square contributes zero to the leading trace
+difference at each record. The remaining normal and mixed terms together give a coefficient
+of one sign, bounded away from zero on the chosen compact set.
 
 \subsection{Where the endpoint argument changes}
 For a free coordinate with a quadratic kinetic action the ordinary
@@ -77,55 +118,85 @@ integrates over their common value $y$. Distributionally,
  \exp\!\left\{\frac{i}{2\epsilon}
    [(y-q_+)^2-(y-q_-)^2]\right\}=\delta(q_+-q_-).
 \]
-It is the integration that identifies the incoming coordinates.
-A real weight depending on the two velocities changes this Fourier
-integral. In the case studied here the stress is quadratic in the
-velocities, so squaring the residual produces quartic damping.
-Balancing $\epsilon|(y-q)/\epsilon|^4$ against unity gives
-$|y-q|\sim\epsilon^{3/4}$. On this scale the free phase
+Oppenheim and Weller-Davies exhibit this step in Eq.~(E7) of
+Ref.~\cite{owd} and its failure for velocity-dependent decoherence
+in Eq.~(E8). A failure of this argument leaves open what the
+integration over the classical records can accomplish. In the
+Einstein residual the stress is quadratic in the velocities, so
+squaring the residual produces quartic damping. Balancing
+$\epsilon|(y-q)/\epsilon|^4$ against unity gives
+$|y-q|\sim\epsilon^{3/4}$. On this scale the free kinetic phase
 $|y-q|^2/(2\epsilon)$ is only of order $\sqrt{\epsilon}$.
-The record integral could still restore completeness. The lower
-bound tests precisely that possibility.
+The leading real correction to the total weight can then depend
+on the state. Section~\ref{sec:criterion} characterizes when
+one fixed pair with prescribed equalities of source means can
+detect that correction uniformly over the record laws.
 
 \subsection{Prior results and scope}
-The distinction between a squared velocity on a single interval
-and a kinetic-energy insertion already appears in Feynman's
-mass-variation argument \cite[Sec.~9, Eqs.~(50)--(53)]{feynman}.
-In continuous monitoring, a restriction on a phase-space observable
-can instead be imposed on canonical variables \cite{mensky}.
+Feynman's mass variation shows how differentiating the measure
+changes the relation between the square of a single interval
+velocity and a kinetic-energy insertion
+\cite[Sec.~9, Eqs.~(50)--(53)]{feynman}. For a relativistic
+particle, Padmanabhan tests whether one momentum integral
+reproduces the exponential of the discretized Lagrangian up to
+a scalar \cite[Sec.~4.2]{pad}. For actions nonquadratic in time
+derivatives, Cahill introduces auxiliary velocities and the
+absolute value of the determinant of the velocity Hessian
+\cite[Eqs.~(11)--(12)]{cahill}. Such a determinant can depend
+on the matter configuration.
+
+In the classical--quantum derivation from a master equation,
+the Gaussian step leading to
+Eq.~(64) of Ref.~\cite{phase} uses quadratic momentum dependence.
+An observable containing momentum can instead be monitored
+directly in phase space \cite{mensky}. For energy monitoring,
 Tambini, Presilla and Onofrio discuss the fourth power of momentum
-in a formal energy-monitoring integral and give the spectral
-evolution \cite[Sec.~II]{tambini}. For classical--quantum dynamics,
-the passage from a trace-preserving master equation to a configuration
-integral in Ref.~\cite{phase} uses restrictions on momentum dependence.
-Replacing a canonical observable by a bare finite difference therefore
-calls for a separate calculation.
+and give the spectral evolution \cite[Sec.~II]{tambini}.
+The associated integration over readouts is explicit in
+Ref.~\cite[Eqs.~(16)--(19), (23)]{pres}.
+In Section~\ref{sec:osc} the same three record weights give
+the exact unread canonical channel on three energy levels
+and a trace defect for direct velocity slicing with two or
+more oscillators.
 
-The velocity problem in the gravitational setting is explicit in
-the literature. Appendix~E of Ref.~\cite{owd} exhibits the loss of
-the delta function in Eqs.~(E7)--(E8). Weller-Davies connects this
-issue to stress coupling after Eq.~(8.33) of Ref.~\cite{wd}.
-The higher-derivative example in Eqs.~(E9)--(E11) of
-Ref.~\cite{owd} changes the kinetic action and extends the endpoint
-data to velocities. Gaussian integrations can also require determinant
-factors. The scalar theory of Ref.~\cite{nordstrom} discusses a
-related prescription after Eq.~(25). Panella \cite[discussion of
-Eqs.~(2.72)--(2.73)]{pan} points out the measure and consistency
-questions raised by retaining the normal Einstein components.
+The choice of source matters. The oscillator interaction of
+Sajjad et al.\ \cite[Eq.~(5)]{sajosc} is bilinear in the two
+coordinates. In the Yukawa model of Carney and Matsumura
+\cite[Appendix~D]{carney} the source also contains no matter
+velocities, and the authors check trace preservation in
+two-particle scattering through second order in the coupling.
+For gravitational stress, Weller-Davies discusses the derivative
+problem immediately after Eq.~(8.33) of Ref.~\cite{wd}.
+In Eq.~(E10) of Ref.~\cite{owd} the residual is independent of
+the quantum velocity and the quantum trace identifies only the
+final coordinates. Equation~(E11) allows the residual to depend
+on the quantum velocity. As in Eq.~(E9), the quantum kinetic
+term then involves acceleration and the trace identifies both
+coordinates and velocities. Weller-Davies gives both trace
+calculations for a classical scalar field
+\cite[Eqs.~(23)--(24) and Appendix~A.3]{wdscalar}.
+A related prescription appears after Eq.~(25) of
+Ref.~\cite{nordstrom}. Panella explicitly asks whether including
+the normal Einstein components preserves the consistency
+properties of the master equation \cite[discussion following
+Eqs.~(2.72)--(2.73)]{pan}.
 
-Our question is quantitative. Can \emph{any} positive reweighting of
-the specified records eliminate the leading trace contrast on a
-given set of source means? Section~\ref{sec:criterion} gives a
-necessary and sufficient condition for a uniform two-state witness.
-Section~\ref{sec:osc} compares two prescriptions for monitoring
-the same oscillator energy with the same reference weights.
-Sections~\ref{sec:action}--\ref{sec:cap} derive the Einstein kernel,
-identify the responsible residual and construct the states.
-Sections~\ref{sec:product} and \ref{sec:flat} treat composition and
-an unbounded law under separate assumptions. Finally,
-Sections~\ref{sec:physical} and \ref{sec:reduction} distinguish
-normalization, calibration and the physical trace. We keep the
-spatial regulator fixed throughout.
+We keep the ordinary matter endpoints even though the stress depends
+on the matter velocities. Any determinant depending
+only on the metric record can be absorbed into the allowed scalar
+measure when the resulting measure is finite and positive on the
+specified support. A matter-dependent factor can change the result.
+For the metric interpolation in Section~\ref{sec:sharp} a matching
+upper bound holds at fixed mean energy. The one-step error then
+vanishes, but more slowly than the step itself.
+Section~\ref{sec:product} obtains a nonvanishing error for a
+specific family of histories over a shrinking interval, leaving
+fixed positive duration open. Section~\ref{sec:flat} treats an
+unbounded law separately. Finally, Section~\ref{sec:reduction}
+asks what change in the physical inner product and outgoing trace
+could cancel the leading difference if the gravitational constraints
+admit these preparations. The initial mean constraints alone do
+not determine that pairing.
 
 \section{Scalar normalization at fixed source means}\label{sec:criterion}
 We first separate the short-time calculation from the choice of gravitational variables. Consider a
@@ -203,6 +274,14 @@ Dominated convergence gives continuity of $\xi\mapsto B_\xi$ in
 that finite-dimensional space. Its convex hull is compact.
 
 \subsection{Separation of the leading effects}
+A related exact question arises in frame theory. A finite real
+frame admits nonnegative weights making it tight precisely when
+the convex hull of its rank-one matrices contains a positive
+multiple of the identity \cite[Proposition~3.4]{frame}.
+Here the leading corrections $B_\xi$ can be indefinite. For
+two preparations with specified equal source means, every form
+in the source span cancels in their difference. We therefore
+test the convex hull against that entire span.
 \begin{proposition}[Uniform two-state criterion]\label{prop:convex}
 Let $\mathcal W$ be the real span of the identity and a finite list
 of Hermitian source forms on the common compact smooth core. Then
@@ -321,7 +400,10 @@ $M_n'/M_n$, with a strictly positive lower bound on each fixed
 compact support. The defect is thus of order $\sqrt{\epsilon}$.
 
 \subsection{A canonical measurement with the same record weights}
-A Gaussian measurement of the canonical source instead uses
+Measure the canonical energy with a Gaussian readout
+\cite[Sec.~IV]{jacobs} and let the oscillator evolve freely for
+one step. Rescaling the readout and absorbing the scalar prefactor
+into the reference measure gives
 \[
  L_\xi=e^{-i\epsilon H_Q}\exp[-c(\xi-rH_Q)^2].
 \]
@@ -355,6 +437,17 @@ $e^{-2cx^2}$ is $e^{(j+k)tx}$. For $m=0,\pm1,\pm2$,
 \]
 The two nontrivial identities follow from
 $p(\cosh(ta_*)-1)=A-1$ and the double-angle formula.
+
+At each fixed $t>0$ the Gaussian law integrates all five
+exponentials. The cubature theorem of Bayer and Teichmann
+\cite{bayer} gives a positive rule with at most five nodes.
+Symmetry explains why three suffice here. The even parts are
+$1$, $\cosh(tx)$ and $\cosh(2tx)$. In $u=\cosh(tx)$ they span
+the polynomials of degree at most two. The rule above is the
+two-node Gauss--Radau rule \cite{radau} for the induced law
+on $[1,\infty)$. The fixed endpoint $u=1$ gives $x=0$ and the
+interior node gives $x=\pm a_*$.
+
 The unread channel multiplies the $jk$ coherence, apart from
 the unitary phase, by $\exp[-cr^2(E_j-E_k)^2/2]$. In particular
 it preserves trace on the three-level space. The discrete and
@@ -450,7 +543,9 @@ functional derivative on each branch $\sigma=\pm$ is
  \qquad R_\sigma^{ab}=G^{ab}-\kappa T^{ab}[\phi_\sigma].
 \]
 The quantum action $S_Q=S_m$ governs the matter on the common
-metric. The two real terms of Eq.~(17) in Ref.~\cite{owd}
+metric. At fixed backreaction, complete positivity constrains
+the rates of classical diffusion and quantum decoherence
+\cite{tradeoff}. The two real terms of Eq.~(17) in Ref.~\cite{owd}
 penalize the difference and the average of the protoaction
 derivatives, respectively. Writing $\bar X=(X_++X_-)/2$ and
 $\Delta X=X_+-X_-$, at saturation $D_2^{-1}=4D_0$ one has
@@ -493,7 +588,8 @@ $S=\sum_s\nabla\phi_s\otimes\nabla\phi_s$. Thus
 Here $T_s$ denotes the spatial block. The normal Einstein components
 $G_{nn},G_{ni}$ are fixed by the initial metric and extrinsic
 curvature data, while the six spatial components contain the metric
-accelerations. Our prepoint test integrates a scalar law of those
+accelerations \cite[Eqs.~(4.63)--(4.66)]{gourg}.
+Our prepoint test integrates a scalar law of those
 spatial components, not a law of ten independently variable Einstein
 components. The normal and mixed residuals remain in the branch
 weight.
@@ -1054,7 +1150,12 @@ proves the claim.
 \end{proof}
 The argument uses compactly supported packets. It gives a
 shrinking-duration result under joint time refinement and leaves
-the fixed-positive-time limit open.
+the fixed-positive-time limit open. For comparison, under regularity
+assumptions on a real potential, Nicola \cite{nicola} bounds the
+$L^2$ operator-norm error of a time-sliced Schr\"odinger propagator
+by $C_T h(t-s)$ for $0<t-s\le T$ and sufficiently small maximum
+step $h$. The quartic velocity damping in our amplitudes lies
+outside that estimate.
 
 \section{Species count and an unrestricted flat law}\label{sec:flat}
 With $N$ real scalar species sharing the kinetic mode space, the angular average is $E_\xi(X_z)|g|^2/N$. For one species this is a pointwise identity. All other terms are independent of $N$ at fixed $P_x,Z_x$. Hence $(1-4\beta)Z_x/2$ in the gradient coefficient becomes $(2/N-2\beta)Z_x$. Relative to four species the six-profile sum acquires $6ck^2(2/N-1/2)Z$. The same subtraction now yields $ck^2(12/N-2)Z$. Reversing the sign of the functional when necessary proves the compact-packet claim of Theorem~\ref{thm:main} for every positive integer $N\ne6$. At six this particular coefficient vanishes.
@@ -1232,8 +1333,12 @@ term. On the fixed finite code, $E_r=I_2+O(r)>0$ for small
 $r$. The amplitudes $A_\xi V E_r^{-1/2}$ define an exactly
 trace-preserving instrument from the specified code into the
 ordinary outgoing space, with the tilted measure $\nu$.
-Its output need not remain in the code. Indeed the integrated
-effect is $I_2$. This is an
+Its output need not remain in the code. The integrated effect
+is $I_2$. At the level of effects the same inverse-square-root
+normalization occurs in the construction of a time-of-occurrence
+observable by Brunetti and Fredenhagen \cite{bf}. Here the
+right multiplication of each amplitude also specifies a state
+update. This is an
 input-independent operator correction on a specified code,
 not a scalar normalization of the original kernel, a
 full-Hilbert-space inverse, or a derivation of the physical
@@ -1389,8 +1494,13 @@ physical state-space construction.
 For example, the canonical classical--quantum analysis in
 Ref.~\cite[Secs.~5.2.3--5.2.4]{constraints} imposes a condition
 on the hybrid density. Extracting a mean momentum constraint
-requires additional steps. A sharp operator constraint on matter
-alone would be a different assumption. More generally, group
+requires additional steps. Di\'osi \cite[Sec.~V]{diosi} imposes
+the Hamiltonian and momentum constraints directly on the hybrid
+density at each gravitational phase-space point and asks whether
+the evolution preserves them. At fixed geometry and gravitational
+momentum, requiring the constraint operator to annihilate the
+density is stronger than requiring its mean to vanish.
+More generally, group
 averaging provides examples where solving constraints changes the
 inner product \cite[Sec.~2]{marolf}. We use that distinction
 without assuming a group-averaging prescription for this theory.
@@ -1499,7 +1609,13 @@ or has a different leading comparison, a trace test must be formulated on the ad
 space itself. The expansion gives no bound there.
 
 \subsection{Boundary data, conservation and the missing calculation}
-Appendix~E of Oppenheim and Sajjad \cite{os} discusses the metric
+In the linearized vector sector, Oppenheim and Sajjad
+\cite[Sec.~IV.2, Eq.~(61)]{os} flag a positivity problem from a
+term quadratic in the difference of branch currents. Equal mean
+currents in two preparations do not force that difference to
+vanish. Our trace bound leaves this positivity question open.
+The metric Jacobian in their Appendix~A.1 also leaves the matter
+pairing $\Gamma_g$ unspecified. Appendix~E discusses the metric
 and extrinsic curvature data for stochastic metric histories.
 Appendix~F decomposes a conserved stress into scalar, vector and
 tensor parts. For example, with $T_{00}=\rho$ and
@@ -1517,7 +1633,8 @@ derivatives of each scalar. The right-hand side need not vanish
 on either interpolated branch. In perturbative quantum field theory on curved spacetime,
 Hollands and Wald \cite[Theorem~5.3(4), Eqs.~(151)--(152)]{hw}
 derive both stress conservation and a Ward identity for time-ordered
-insertions under their axioms T1--T10 and T11b. The latter includes
+insertions for interactions of their Eq.~(146) under axioms
+T1--T10 and T11b. The latter includes
 variations of the other insertions. Here one would have to derive
 the corresponding contact terms on both branches, including the
 variation of the squared stress and any boundary contributions.
@@ -1580,6 +1697,7 @@ $(\delta m_g)\delta(C_g)+m_g\nabla\delta(C_g)\cdot\delta C_g$.
 Without the physical endpoint data these contributions cannot
 be inferred from the ordinary trace calculation.
 
+\clearpage
 \section{Conclusions}
 For the direct Einstein--matter slices studied here, matching the
 mean normal sources and even every energy-block density leaves a
@@ -1608,50 +1726,77 @@ preparations and a causal instrument for the accessible records.
 The present results leave that question open.
 
 \small
-\paragraph{Research methodology and AI assistance.}
-The author used ChatGPT (OpenAI) for research, derivation, numerical
-checks, literature searches, interpretation and drafting. Separate
-conversations were assigned coordination, research, literature and
-internal review roles. These checks may share systematic errors.
-The coordinating assistant used Codex (GPT-6) for integration.
-Earlier model versions were not consistently recorded. The author
-reviewed this revision after the internal review of v0.2.
-This research note has not undergone external peer review.
+\paragraph{Methods.}
+I used separate ChatGPT conversations (OpenAI) to construct
+pairs of matter states, derive short-time bounds on the trace
+and seek counterexamples. The assistants wrote and ran Python
+code to compare two ways of monitoring oscillator energy and
+to test the trace formula for noncommuting matrices. I asked
+another ChatGPT session to scrutinize the proofs and their
+assumptions. Because the sessions used related models and
+shared research notes, their errors may be correlated.
 
 \paragraph{Acknowledgments.}
 I acknowledge the support of my family.
 
-\paragraph{Competing interests.}
+\paragraph{Data availability.}
+The preceding manuscript source and selected reproducible checks
+are available with \href{https://github.com/Taiantuia/cq-gravity-normalization/tree/fe773ba86af9fe6c0fa885ba271e98fdc8fe9ebf}{Research Note v0.2.1}.
+
+\paragraph{Conflicts of Interest.}
 The author declares no competing interests.
 
-\paragraph{Data availability.}
-The \href{https://github.com/Taiantuia/cq-gravity-normalization}{public repository} contains the manuscript source,
-selected derivations and reproducible checks. The \href{https://github.com/Taiantuia/cq-gravity-normalization/tree/31901caffc2727ffb8ebb23f469845ea2f154b43}{earlier version} remains available.
+\paragraph{AI Use Disclosure.}
+I chose the research question and directed the work. I used ChatGPT
+and Codex (OpenAI), including GPT-6 and GPT-6.2, to assist with
+theoretical research, mathematical derivations, numerical
+verification, literature review, critical examination of the
+results, and manuscript preparation. I personally checked the
+derivations, the use of the cited sources and the numerical
+results. I take responsibility for the content of this paper.
 
-\clearpage
 \small
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \setlength{\itemsep}{3pt}
 \bibitem{ozawa} M. Ozawa, \emph{Quantum measurement, information, and completely positive maps}, in \emph{Quantum Communication, Computing, and Measurement 3}, eds. P. Tombesi and O. Hirota (Kluwer/Plenum, 2001), pp.~97--106, \href{https://arxiv.org/abs/quant-ph/0107090}{arXiv:quant-ph/0107090}.
+\bibitem{postquantum} J. Oppenheim, \emph{A postquantum theory of classical gravity?}, Phys. Rev. X \textbf{13}, 041040 (2023), \href{https://doi.org/10.1103/PhysRevX.13.041040}{doi:10.1103/PhysRevX.13.041040}.
+\bibitem{hybrid} J. Oppenheim, C. Sparaciari, B. \v{S}oda and Z. Weller-Davies, \emph{General form of continuous hybrid classical-quantum dynamics}, Phys. Rev. A \textbf{113}, 052223 (2026), \href{https://doi.org/10.1103/1sy3-dyb6}{doi:10.1103/1sy3-dyb6}.
 \bibitem{mensky} M. B. Mensky, \emph{Continuously measured systems, path integrals and information}, Int. J. Theor. Phys. \textbf{37}, 273 (1998), \href{https://arxiv.org/abs/quant-ph/0007089}{arXiv:quant-ph/0007089}.
 \bibitem{phase} J. Oppenheim and Z. Weller-Davies, \emph{Path integrals for classical-quantum dynamics}, \href{https://arxiv.org/abs/2301.04677v2}{arXiv:2301.04677v2} (2025).
+\bibitem{tilloy} A. Tilloy, \emph{General quantum-classical dynamics as measurement based feedback}, SciPost Phys. \textbf{17}, 083 (2024), \href{https://doi.org/10.21468/SciPostPhys.17.3.083}{doi:10.21468/SciPostPhys.17.3.083}.
 \bibitem{owd} J. Oppenheim and Z. Weller-Davies, \emph{Covariant Path Integrals for Quantum Fields Backreacting on Classical Space-Time}, Phys. Rev. X \textbf{16}, 031007 (2026), Sec.~VII and Apps.~C,E, \href{https://doi.org/10.1103/2rcd-dzcf}{doi:10.1103/2rcd-dzcf}.
 \bibitem{feynman} R. P. Feynman, \emph{Space-time approach to non-relativistic quantum mechanics}, Rev. Mod. Phys. \textbf{20}, 367 (1948), \href{https://doi.org/10.1103/RevModPhys.20.367}{doi:10.1103/RevModPhys.20.367}.
+\bibitem{pad} T. Padmanabhan, \emph{Obtaining the non-relativistic quantum mechanics from quantum field theory: Issues, folklores and facts}, Eur. Phys. J. C \textbf{78}, 563 (2018), \href{https://doi.org/10.1140/epjc/s10052-018-6039-y}{doi:10.1140/epjc/s10052-018-6039-y}.
+\bibitem{cahill} K. Cahill, \emph{Path integrals for actions that are not quadratic in their time derivatives}, \href{https://arxiv.org/abs/1501.00473v3}{arXiv:1501.00473v3} (2015).
 \bibitem{tambini} U. Tambini, C. Presilla and R. Onofrio, \emph{Dynamics of quantum collapse in energy measurements}, Phys. Rev. A \textbf{51}, 967 (1995), \href{https://doi.org/10.1103/PhysRevA.51.967}{doi:10.1103/PhysRevA.51.967}.
+\bibitem{pres} C. Presilla, R. Onofrio and U. Tambini, \emph{Measurement quantum mechanics and experiments on quantum Zeno effect}, Ann. Phys. (N.Y.) \textbf{248}, 95 (1996), \href{https://doi.org/10.1006/aphy.1996.0052}{doi:10.1006/aphy.1996.0052}.
+\bibitem{sajosc} M. Sajjad, A. Russo, M. Arcos, A. Grudka and J. Oppenheim, \emph{A quantum oscillator interacting with a classical oscillator}, \href{https://arxiv.org/abs/2403.07479v3}{arXiv:2403.07479v3} (2026).
+\bibitem{carney} D. Carney and A. Matsumura, \emph{Classical-quantum scattering}, Class. Quantum Grav. \textbf{42}, 135010 (2025), \href{https://doi.org/10.1088/1361-6382/ade589}{doi:10.1088/1361-6382/ade589}.
 \bibitem{wd} Z. Weller-Davies, \emph{Classical-quantum dynamics with applications to gravity}, UCL doctoral thesis (2024), Sec.~8.5, \href{https://discovery.ucl.ac.uk/id/eprint/10193630/}{UCL Discovery}.
+\bibitem{wdscalar} Z. Weller-Davies, \emph{Quantum gravity with dynamical wave-function collapse via a classical scalar field}, \href{https://arxiv.org/abs/2402.17024}{arXiv:2402.17024} (2024).
 \bibitem{nordstrom} J. Oppenheim, A. Russo and Z. Weller-Davies, \emph{Diffeomorphism invariant classical-quantum path integrals for Nordstrom gravity}, \href{https://arxiv.org/abs/2401.05514}{arXiv:2401.05514} (2024).
 \bibitem{pan} E. Panella, \emph{New insights on classical-quantum gravitational backreaction}, UCL doctoral thesis (2025), Eqs.~(2.72)--(2.73), \href{https://discovery.ucl.ac.uk/id/eprint/10212594/}{UCL Discovery}.
+\bibitem{frame} G. Kutyniok, K. A. Okoudjou and F. Philipp, \emph{Scalable frames and convex geometry}, Contemp. Math. \textbf{626}, 19 (2014), \href{https://arxiv.org/abs/1310.8107}{arXiv:1310.8107}.
 \bibitem{carmeli} C. Carmeli, T. Heinosaari, J. Schultz and A. Toigo,
 \emph{Probing quantum state space: Does one have to learn everything to learn something?}, Proc. R. Soc. A \textbf{473}, 20160866 (2017),
 \href{https://doi.org/10.1098/rspa.2016.0866}{doi:10.1098/rspa.2016.0866}.
 \bibitem{michael} M. H. Michael, M. Silveri, R. T. Brierley, V. V. Albert, J. Salmilehto, L. Jiang and S. M. Girvin, \emph{New class of quantum error-correcting codes for a bosonic mode}, Phys. Rev. X \textbf{6}, 031006 (2016), \href{https://doi.org/10.1103/PhysRevX.6.031006}{doi:10.1103/PhysRevX.6.031006}.
+\bibitem{jacobs} K. Jacobs and D. A. Steck, \emph{A straightforward introduction to continuous quantum measurement}, Contemp. Phys. \textbf{47}, 279 (2006), \href{https://doi.org/10.1080/00107510601101934}{doi:10.1080/00107510601101934}.
 \bibitem{gk} O. Gunnarsson and E. Koch, \emph{Discrete Hubbard--Stratonovich transformations for systems with orbital degeneracy}, Phys. Lett. A \textbf{235}, 530 (1997), \href{https://arxiv.org/abs/cond-mat/9707035}{arXiv:cond-mat/9707035}.
+\bibitem{bayer} C. Bayer and J. Teichmann, \emph{The proof of Tchakaloff's theorem}, Proc. Amer. Math. Soc. \textbf{134}, 3035 (2006), \href{https://doi.org/10.1090/S0002-9939-06-08249-9}{doi:10.1090/S0002-9939-06-08249-9}.
+\bibitem{radau} W. Gautschi, \emph{Algorithm 726: ORTHPOL---a package of routines for generating orthogonal polynomials and Gauss-type quadrature rules}, ACM Trans. Math. Softw. \textbf{20}, 21 (1994), \href{https://doi.org/10.1145/174603.174605}{doi:10.1145/174603.174605}.
+\bibitem{tradeoff} J. Oppenheim, C. Sparaciari, B. \v{S}oda and Z. Weller-Davies, \emph{Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity}, Nat. Commun. \textbf{14}, 7910 (2023), \href{https://doi.org/10.1038/s41467-023-43348-2}{doi:10.1038/s41467-023-43348-2}.
+\bibitem{gourg} \'E. Gourgoulhon, \emph{3+1 formalism and bases of numerical relativity}, \href{https://arxiv.org/abs/gr-qc/0703035}{arXiv:gr-qc/0703035} (2007).
 \bibitem{modes} I. Marvian and R. W. Spekkens, \emph{Modes of asymmetry: The application of harmonic analysis to symmetric quantum dynamics and quantum reference frames}, Phys. Rev. A \textbf{90}, 062110 (2014), \href{https://doi.org/10.1103/PhysRevA.90.062110}{doi:10.1103/PhysRevA.90.062110}.
+\bibitem{nicola} F. Nicola, \emph{On the time slicing approximation of Feynman path integrals for non-smooth potentials}, J. Anal. Math. \textbf{137}, 529 (2019), \href{https://doi.org/10.1007/s11854-019-0003-0}{doi:10.1007/s11854-019-0003-0}.
+\bibitem{bf} R. Brunetti and K. Fredenhagen, \emph{Time of occurrence observable in quantum mechanics}, Phys. Rev. A \textbf{66}, 044101 (2002), \href{https://doi.org/10.1103/PhysRevA.66.044101}{doi:10.1103/PhysRevA.66.044101}.
 \bibitem{layton} I. Layton, J. Oppenheim, A. Russo and Z. Weller-Davies, \emph{The weak field limit of quantum matter back-reacting on classical spacetime}, JHEP \textbf{08} (2023) 163, \href{https://doi.org/10.1007/JHEP08(2023)163}{doi:10.1007/JHEP08(2023)163}.
 \bibitem{constraints} J. Oppenheim and Z. Weller-Davies, \emph{The constraints of post-quantum classical gravity}, JHEP \textbf{02} (2022) 080, \href{https://doi.org/10.1007/JHEP02(2022)080}{doi:10.1007/JHEP02(2022)080}.
+\bibitem{diosi} L. Di\'osi, \emph{Classical-quantum hybrid canonical dynamics and its difficulties with special and general relativity}, Phys. Rev. D \textbf{110}, 084052 (2024), \href{https://doi.org/10.1103/PhysRevD.110.084052}{doi:10.1103/PhysRevD.110.084052}.
 \bibitem{marolf} D. Marolf, \emph{Group averaging and refined algebraic quantization: Where are we now?}, \href{https://arxiv.org/abs/gr-qc/0011112}{arXiv:gr-qc/0011112} (2000).
-\bibitem{os} J. Oppenheim and M. Sajjad, \emph{Stochastic degrees of freedom in postquantum classical gravity}, Apps.~E,F, \href{https://arxiv.org/abs/2605.05375v2}{arXiv:2605.05375v2} (2026).
+\bibitem{os} J. Oppenheim and M. Sajjad, \emph{Stochastic degrees of freedom in postquantum classical gravity}, Apps.~A, E and F, \href{https://arxiv.org/abs/2605.05375v2}{arXiv:2605.05375v2} (2026).
 \bibitem{hw} S. Hollands and R. M. Wald, \emph{Conservation of the stress tensor in perturbative interacting quantum field theory in curved spacetimes}, Rev. Math. Phys. \textbf{17}, 227 (2005), \href{https://doi.org/10.1142/S0129055X05002340}{doi:10.1142/S0129055X05002340}.
 \end{thebibliography}
 \end{document}

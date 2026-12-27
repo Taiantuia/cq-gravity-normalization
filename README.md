@@ -1,8 +1,8 @@
 # Scalar normalization in classical–quantum gravity
 
-**Research Note v0.2.1 · 27 December 2026 · Haotian Zhou, Independent Researcher**
+**Research Note v0.4 · 27 December 2026 · Haotian Zhou, Independent Researcher**
 
-[Read the paper (PDF)](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Methods and review](METHODS.md) · [Earlier version](https://github.com/Taiantuia/cq-gravity-normalization/tree/31901caffc2727ffb8ebb23f469845ea2f154b43)
+[Read the paper (PDF)](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Methods and review](METHODS.md) · [Previous version (v0.2.1)](https://github.com/Taiantuia/cq-gravity-normalization/tree/fe773ba86af9fe6c0fa885ba271e98fdc8fe9ebf)
 
 Can a single choice of weights for classical metric histories make their probabilities sum to one for every quantum state? We test this question for a direct time slicing of a squared Einstein–stress residual with ordinary matter endpoints.
 
@@ -18,7 +18,13 @@ $$
 
 With quadratic lower confinement, Theorem 2 gives two pure states below a fixed energy cutoff. They assign identical probabilities to every measurement whose effects commute with total energy, including within degenerate eigenspaces. Their mean pressures can differ. The discrepancy concerns the **total** weight after summing over outcomes.
 
-## What changed since v0.1
+## What changed in v0.4
+
+The revised note has 28 pages and 36 references. Section 1.3 distinguishes two ways of taking the quantum trace. One matches the final coordinates alone. The other matches both coordinates and velocities. Our test keeps the first prescription even though the stress depends on matter velocities.
+
+Section 3.2 explains why three records suffice for the oscillator comparison. Section 10 distinguishes matching mean constraints from imposing constraints on the hybrid density. The main theorems and their proofs are unchanged from v0.2.1.
+
+## Results introduced since v0.1
 
 - Section 3 compares direct time slicing and a canonical energy measurement using the same three record weights.
 - Section 6 proves the stronger energy-block statement and gives a sharp rate for a specified metric interpolation.
