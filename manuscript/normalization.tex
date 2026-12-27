@@ -2,132 +2,133 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \newcommand{\tr}{\operatorname{tr}}
-\title{Scalar normalization of derivative-dependent classical--quantum path integrals: a finite-state criterion and Einstein--matter application}
+\title{Scalar normalization of derivative-dependent classical--quantum path integrals with an Einstein--matter application}
 \author{Haotian Zhou\\
 \small Independent Researcher}
-\date{Research Note v0.1 \enspace$\cdot$\enspace December 2026}
+\date{Research Note v0.2.1 \enspace$\cdot$\enspace 27 December 2026}
 \hypersetup{hidelinks,
   pdfauthor={Haotian Zhou},
-  pdftitle={Scalar normalization of derivative-dependent classical-quantum path integrals: a finite-state criterion and Einstein-matter application},
-  pdfsubject={Research Note v0.1, December 2026}}
+  pdftitle={Scalar normalization of derivative-dependent classical-quantum path integrals with an Einstein-matter application},
+  pdfsubject={Research Note v0.2.1, 27 December 2026}}
 \begin{document}
 \lefthyphenmin=3
 \righthyphenmin=3
 \emergencystretch=1em
 \maketitle
-\begin{quotation}
-\small\noindent
-This preliminary research note is shared for independent scrutiny and
-has not undergone external peer review. A fuller manuscript is planned,
-with a broader literature review and further discussion of the physical
-implications. \href{https://github.com/Taiantuia/cq-gravity-normalization/issues}{Comments, corrections and independent checks are welcome.}
-\end{quotation}
 \begin{abstract}
-A positive factorized branch weight does not by itself impose trace
-preservation. We study ordinary-endpoint time slicing of
-squared-residual classical--quantum actions with coercive quartic
-velocity damping. The trace has a possible order-$\sqrt{\epsilon}$
-correction. A convex separation criterion determines whether a fixed
-pair of preparations, matched in finitely many source means, can
-expose this correction uniformly over positive laws supported on a fixed
-compact set of rescaled records.
-A derivative-coupled oscillator gives an explicit dimension-dependent
-example, including a law that cancels the leading effect in one
-dimension. For a regulated squared Einstein--stress residual with
-four quantum scalar fields and DeWitt parameter $\beta<1/4$, an
-explicit separating functional isolates the normal Einstein residual.
-Two preparations with identical pointwise mean normal sources then
-have a uniform order-$\sqrt{\epsilon}$ scalar normalization defect.
-With quartic confinement they can lie in a fixed pure two-dimensional
-spectral code; for a specified nonlinear metric slice the minimax
-rate at fixed mean energy is sharp. A separate bound holds for the
-unrestricted flat record law. Integration over intermediate matter
-coordinates on a family of synchronous histories leaves a positive
-terminal defect at vanishing elapsed time. These are tests of the
-specified direct time-slicing prescriptions, not of all possible
-classical--quantum instruments. A physical constrained reduction
-requires additional state, transition-weight and endpoint-pairing
-data.
+Can positive weights on metric histories normalize a classical--quantum path integral for every admitted state? We test a directly sliced squared Einstein--stress residual with ordinary matter endpoints. For a fixed spatial regulator and DeWitt parameter $\beta<1/4$, we construct two pure four-field states below a finite energy cutoff. The two states have identical mean energy and current densities at every point. They give the same outcome probabilities for every measurement whose effects commute with the total energy. Yet any common scalar normalization leaves a trace error of at least $C\sqrt{\epsilon}$ on one of them, uniformly over positive laws on a fixed compact set of rescaled records. The construction assumes quadratic lower confinement. We isolate the contribution of the normal Einstein residual, prove a matching upper rate for a specified metric interpolation, and test a separate family of histories over a shrinking time interval. A convex criterion explains when such pairs exist for more general derivative couplings. Finally, we quantify the change a constrained reduction would have to produce to cancel the ordinary trace defect. The physical gravitational measure and endpoint pairing remain open.
 \end{abstract}
-\section{The normalization question}
-The question whether gravity must be quantized has motivated models
-in which a classical metric responds stochastically to quantum matter.
-Before asking whether such an interaction can generate entanglement,
-we should ask whether it assigns consistent probabilities.
 
-Consider one time step of a classical--quantum theory. Let $u$ denote
-the classical record and $K_u$ the quantum amplitude at that record.
-For a positive scalar reference measure $\mu$, the total trace
-weight of a unit-trace preparation $\rho$ is
-\[
- T_\rho=\int \tr(K_u\rho K_u^*)\,d\mu(u).
-\]
-For a normalized instrument the integrand times $d\mu$ is the record
-probability. Its integral must be one for every admitted $\rho$.
-If two such preparations have unequal $T_\rho$, no common scalar
-can normalize both, even though the individual record maps are
-positive.
+\section{Normalization before conditioning}\label{sec:intro}
 
-Why might an ordinary path integral fail this test? For a free
-coordinate with the quadratic kinetic action, the ordinary trace
-identifies the final coordinates of the two branches and integrates
-over their common value $y$. Distributionally,
+Suppose the initial metric and extrinsic curvature have been specified.
+Two matter preparations give the same energy and momentum densities
+in expectation. They therefore give the same right-hand sides in
+the \emph{mean} initial Einstein constraints. A stochastic theory can
+assign different probabilities to individual metric histories for the
+two preparations. Can the \emph{sum} of those probabilities also
+depend on the preparation?
+
+For a normalized instrument the answer is no \cite{ozawa}. Let $u$ label the classical
+record of a time step, $K_u$ its quantum amplitude and $\mu$ a positive
+reference measure independent of the input. The integrated effect and
+total weight are
+\begin{equation}\label{eq:completeness}
+ E=\int K_u^*K_u\,d\mu(u),\qquad
+ T_\rho=\tr(\rho E),\qquad E=I
+ \quad\text{for a normalized instrument}.
+\end{equation}
+The effect identity may be read as an equality of forms on the admitted inputs.
+Factorization gives a completely positive map at each record wherever
+the amplitudes are defined. Completeness tests the sum over records
+\cite{mensky,phase}. For equally likely preparations labelled $\pm$, the
+bare output blocks have traces $T_\pm/2$. Normalizing the joint
+output changes the label probabilities to $T_\pm/(T_++T_-)$ even
+without selecting a record. Normalizing each block separately and
+restoring the priors preserves them but generally makes the state
+map nonlinear.
+
+We study the saturated Einstein--matter coupling proposed by
+Oppenheim and Weller-Davies \cite{owd}. We keep the ordinary
+configuration endpoints of the matter fields, evaluate their
+velocities on short intervals, and allow arbitrary positive scalar
+weights on a specified set of metric records. The resulting test
+fixes the two initial states \emph{before} the record law. At time
+step $\epsilon$, their total weights satisfy
+\begin{equation}\label{eq:headline}
+ \inf_{b>0}\max_{\sigma=\pm}|bT_\sigma-1|
+       \ \ge\ C\sqrt{\epsilon},\qquad C>0 .
+\end{equation}
+Theorem~\ref{thm:cap} proves this even when the states have
+identical diagonal blocks in every total-energy eigenspace,
+including degeneracies. Their relative phases between different energies differ.
+Their pressures can differ too. A record sensitive to pressure may
+distinguish them. Equation~\eqref{eq:headline} concerns the total
+weight after \emph{all} records have been summed.
+
+\subsection{Where the endpoint argument changes}
+For a free coordinate with a quadratic kinetic action the ordinary
+trace identifies the outgoing coordinates on the two branches and
+integrates over their common value $y$. Distributionally,
 \[
  \int_{\mathbb R}\frac{dy}{2\pi\epsilon}
  \exp\!\left\{\frac{i}{2\epsilon}
    [(y-q_+)^2-(y-q_-)^2]\right\}=\delta(q_+-q_-).
 \]
-The incoming coordinates $q_+$ and $q_-$ are identified by the
-integration, not by the choice of final endpoints. If an additional
-real weight depends on both branch velocities, this integral is no
-longer the same Fourier representation of the delta function.
-Completeness of the coupled theory could still follow from its
-record integral, so a separate test is needed.
+It is the integration that identifies the incoming coordinates.
+A real weight depending on the two velocities changes this Fourier
+integral. In the case studied here the stress is quadratic in the
+velocities, so squaring the residual produces quartic damping.
+Balancing $\epsilon|(y-q)/\epsilon|^4$ against unity gives
+$|y-q|\sim\epsilon^{3/4}$. On this scale the free phase
+$|y-q|^2/(2\epsilon)$ is only of order $\sqrt{\epsilon}$.
+The record integral could still restore completeness. The lower
+bound tests precisely that possibility.
 
-In the covariant construction of Oppenheim and Weller-Davies
-\cite{owd}, one metric is common to the two independent matter
-histories. At the saturated decoherence--diffusion trade-off
-the squared Einstein--stress residual gives a factorized branch
-weight. Because the stress contains terms quadratic in the matter
-velocity, the real weight in the prescription below is quartic in
-that velocity. For a short cell of duration $\epsilon$, the
-real weight localizes displacements on the scale $\epsilon^{3/4}$.
-The free kinetic phase varies by order one on the oscillatory
-scale $\epsilon^{1/2}$ and by order $\sqrt{\epsilon}$ on the
-localized scale.
+\subsection{Prior results and scope}
+The distinction between a squared velocity on a single interval
+and a kinetic-energy insertion already appears in Feynman's
+mass-variation argument \cite[Sec.~9, Eqs.~(50)--(53)]{feynman}.
+In continuous monitoring, a restriction on a phase-space observable
+can instead be imposed on canonical variables \cite{mensky}.
+Tambini, Presilla and Onofrio discuss the fourth power of momentum
+in a formal energy-monitoring integral and give the spectral
+evolution \cite[Sec.~II]{tambini}. For classical--quantum dynamics,
+the passage from a trace-preserving master equation to a configuration
+integral in Ref.~\cite{phase} uses restrictions on momentum dependence.
+Replacing a canonical observable by a bare finite difference therefore
+calls for a separate calculation.
 
-We test whether a common scalar can normalize these directly
-sliced amplitudes with the ordinary matter endpoint pairing.
-In the Einstein application we deliberately match the mean energy
-and current densities, the sources entering the initial normal
-Einstein equations, before choosing the positive record law.
-Matching those means does not establish admission by the full
-gravitational constraints. The calculation below is a test on
-a specified regulated matter space, not an entanglement witness
-or a theorem against every classical--quantum theory.
+The velocity problem in the gravitational setting is explicit in
+the literature. Appendix~E of Ref.~\cite{owd} exhibits the loss of
+the delta function in Eqs.~(E7)--(E8). Weller-Davies connects this
+issue to stress coupling after Eq.~(8.33) of Ref.~\cite{wd}.
+The higher-derivative example in Eqs.~(E9)--(E11) of
+Ref.~\cite{owd} changes the kinetic action and extends the endpoint
+data to velocities. Gaussian integrations can also require determinant
+factors. The scalar theory of Ref.~\cite{nordstrom} discusses a
+related prescription after Eq.~(25). Panella \cite[discussion of
+Eqs.~(2.72)--(2.73)]{pan} points out the measure and consistency
+questions raised by retaining the normal Einstein components.
 
-The qualitative normalization difficulty is already explicit in
-Appendix E of Ref.~\cite{owd}: the velocity-dependent decoherence
-term in Eq.~(E8) prevents the ordinary endpoint integral from
-enforcing the delta function of Eq.~(E7). Weller-Davies makes the
-connection to the Einstein--stress coupling after Eq.~(8.33) in
-Sec.~8.5, p.~189 of Ref.~\cite{wd}. The higher-derivative alternative in Eqs.~(E9),(E11)
-of Ref.~\cite{owd} changes the quantum kinetic action and includes
-velocity among the endpoint data; the Gaussian integrations
-in (E13)--(E14) can require determinant factors. Panella
-\cite{pan}, following Eqs.~(2.72)--(2.73), identifies the measure
-and consistency questions raised by retaining the normal Einstein
-components. The configuration-space derivation from a master
-equation in Ref.~\cite{phase} relies on momentum-dependence
-hypotheses. Neither that derivation nor the extended-endpoint
-construction is the ordinary-endpoint slicing tested here.
+Our question is quantitative. Can \emph{any} positive reweighting of
+the specified records eliminate the leading trace contrast on a
+given set of source means? Section~\ref{sec:criterion} gives a
+necessary and sufficient condition for a uniform two-state witness.
+Section~\ref{sec:osc} compares two prescriptions for monitoring
+the same oscillator energy with the same reference weights.
+Sections~\ref{sec:action}--\ref{sec:cap} derive the Einstein kernel,
+identify the responsible residual and construct the states.
+Sections~\ref{sec:product} and \ref{sec:flat} treat composition and
+an unbounded law under separate assumptions. Finally,
+Sections~\ref{sec:physical} and \ref{sec:reduction} distinguish
+normalization, calibration and the physical trace. We keep the
+spatial regulator fixed throughout.
 
-Our quantitative question fixes an ordinary endpoint trace and a class of scalar record measures. Theorem~\ref{thm:main} selects two matched preparations before the measure is chosen. Theorem~\ref{thm:cap} gives a single two-dimensional subspace on which all the mean normal sources agree, with a sharp one-cell minimax rate under the stated confinement and metric hypotheses. Theorem~\ref{thm:product} tests a separate pair of preparations after integration over all intermediate matter coordinates.
-
-\paragraph{A criterion for derivative-dependent residuals.}
-In the construction of Ref.~\cite{owd}, the positivity condition
-and the choice of trace normalization are distinct. Consider a
+\section{Scalar normalization at fixed source means}\label{sec:criterion}
+We first separate the short-time calculation from the choice of gravitational variables. Consider a
 finite-dimensional ordinary-coordinate prepoint kernel, with
 quantum incoming and outgoing coordinates $q,y\in\mathbb R^n$ and
 $v=(y-q)/\epsilon$. Suppose its branch weight is
@@ -141,14 +142,14 @@ quadratic in $v$, and
 \[
  F(q,v)=F_2(v)+F_1(q,v)+F_0(q).
 \]
-The observed $u$ may range in a fixed subspace of the residual space;
-fixed lower-jet residuals can be included in $F_0$.
+The observed $u$ may range in a fixed subspace of the residual space.
+Fixed residuals involving lower derivatives can be included in $F_0$.
 Here $F_2$ is homogeneous quadratic and independent of $q$,
 $F_1$ is linear in $v$, all coefficients are smooth, and
 $F_2(z)^TQF_2(z)\ge a|z|^4$ for some $a>0$. We allow a fixed compact
 nonempty support $S$ of the rescaled record $\xi=\sqrt\epsilon\,u$.
-The matrix $Q$ need not be positive in this mathematical estimate;
-no physical noise interpretation for indefinite $Q$ follows.
+The matrix $Q$ need not be positive in this mathematical estimate.
+Indefinite $Q$ has no implied physical noise interpretation.
 Put $r=\sqrt\epsilon$, $\delta=\epsilon^{3/4}$, and
 $R=\xi-F_2(z)$. The leading weight is
 $f_\xi(z)=\exp(-cR^TQR)$, with $M_\xi=\int f_\xi\,dz$ and
@@ -156,8 +157,7 @@ expectation $E_\xi$ in the probability density $f_\xi/M_\xi$.
 Write $K_\xi$ for the kernel at $u=\xi/r$.
 Let $\mu_\epsilon$ be any finite nonzero positive scalar measure
 after pushforward to $\xi\in S$ (it may depend on $\epsilon$).
-Coercivity gives an integrable uniform majorant for $f_\xi$;
-hence $M_\xi$ is continuous, strictly positive and bounded away
+Coercivity gives an integrable uniform majorant for $f_\xi$, so $M_\xi$ is continuous, strictly positive and bounded away
 from zero on $S$. Define
 \[
  A_\xi=\frac{K_\xi}{C_\epsilon\delta^n M_\xi},\qquad
@@ -200,8 +200,10 @@ The leading real multipliers belong to a finite-dimensional form
 space, since they are linear combinations of the coefficients of
 $F_0$ and products of the coefficients of $F_1$.
 Dominated convergence gives continuity of $\xi\mapsto B_\xi$ in
-that finite-dimensional space; its convex hull is compact.
+that finite-dimensional space. Its convex hull is compact.
 
+\subsection{Separation of the leading effects}
+\begin{proposition}[Uniform two-state criterion]\label{prop:convex}
 Let $\mathcal W$ be the real span of the identity and a finite list
 of Hermitian source forms on the common compact smooth core. Then
 there exist two fixed finite-rank states with smooth compact columns
@@ -211,8 +213,8 @@ every $0<r<r_0$ and every positive record law on $S$, if and only if
 \begin{equation}\label{eq:convex-criterion}
  \boxed{\operatorname{conv}\{ B_\xi:\xi\in S\}\cap\mathcal W=\varnothing .}
 \end{equation}
-The Einstein theorems below impose additional regulator, source and
-endpoint hypotheses. The finite-dimensional separation argument uses the standard
+\end{proposition}
+\begin{proof} The finite-dimensional separation argument uses the standard
 orthogonal-complement description of indistinguishable
 states (see, e.g., Ref.~\cite{carmeli}, Sec.~2.3).
 To see sufficiency, compress the finite-dimensional space
@@ -243,8 +245,8 @@ is independent of the preparation. For any fixed matched pair,
 Thus no fixed matched pair can have a uniform order-$r$
 lower bound over all laws. On a fixed source fiber the common
 first-order coefficient can be removed by one scalar to that
-order (for each fixed input); this is not a uniform estimate
-on the whole fiber. In particular, a law with
+order for each fixed input. Uniformity over the whole fiber
+would require a separate estimate. In particular, a law with
 $B_{\nu_*}\in\mathcal W$ need not make $B_{\nu_*}$ proportional
 to the identity on inputs with different source means.
 Nor does cancellation of this coefficient imply exact
@@ -254,10 +256,10 @@ $\int_S A_\xi^*A_\xi\,d\nu_*$ to be the same positive constant
 over the admitted preparations. On a Hilbert subspace admitting
 all density states this is equivalent to its compression being
 scalar as a form. Neither statement follows merely from the
-leading correction lying in the source span. The substantive model-specific question is
-whether \eqref{eq:convex-criterion} holds.
+leading correction lying in the source span.
+\end{proof}
 
-\paragraph{A non-gravitational comparison.}
+\section{Two ways to monitor oscillator energy}\label{sec:osc}
 Let $x$ be a classical coordinate of mass $M$ and let $q\in
 \mathbb R^n$ describe $n$ oscillators of frequency $\omega>0$,
 with $V(q)=\omega^2|q|^2/2$. Use the protoaction and quantum Lagrangian
@@ -274,32 +276,104 @@ The radial leading mass is
  \qquad B_\xi=-\frac{M_n'(\xi)}{M_n(\xi)}\,V.
 \]
 For $n>2$, integration by parts gives
-$M_n'=C_n(n/2-1)\int_0^\infty s^{n/2-2}e^{-c(s-\xi)^2}\,ds>0$;
-for $n=2$, $M_n'=C_n e^{-c\xi^2}>0$. Consequently, for
+$M_n'=C_n(n/2-1)\int_0^\infty s^{n/2-2}e^{-c(s-\xi)^2}\,ds>0$.
+For $n=2$, $M_n'=C_n e^{-c\xi^2}>0$. Consequently, for
 $n\ge2$ the criterion \eqref{eq:convex-criterion} holds for
 $\mathcal W=\operatorname{span}_{\mathbb R}\{I,H_Q\}$ on
 \emph{any fixed compact real record support}.
 
-For a fixed pure code take $(|0\rangle+|4\rangle)/\sqrt2$ and
-$(|1\rangle+|3\rangle)/\sqrt2$ in the first oscillator and identical
-spectator ground states. The compression of $H_Q$ is
-$(n+4)\omega I_2/2$ on their span, whereas the absolute difference of the
-potential expectations is $\omega\sqrt6/4$. The same expansion
-holds on these fixed Schwartz columns. Indeed the extra real
-exponent after the leading velocity weight is
-$2cr(\xi-|z|^2/2)V-cr^2V^2\le c(\max\{\xi,0\})^2$,
-since $V\ge0$. This bound and polynomially weighted derivative
-estimates dominate the Taylor and translation remainders uniformly
-on compact record sets. The pair therefore has a sharp two-state
-order-$r$ scalar normalization defect. The entire monitored mean
-source, not only its position part, is matched on the coherent code.
+\subsection{Two states with the same energy distribution}
+Keep the spectator oscillators in their ground states. In the first
+oscillator choose
+\[
+ \psi_\pm=\tfrac12\bigl(|0\rangle\pm\sqrt2\,|2\rangle+|4\rangle\bigr).
+\]
+These are a change of basis in the binomial code of Michael et al.\
+\cite[Eq.~(2)]{michael}. They are orthonormal, and each has probabilities
+$(1/4,1/2,1/4)$ at energies $\bar E+j\Omega$, where $j=-1,0,1$,
+$\bar E=(n/2+2)\omega$ and $\Omega=2\omega$. Their span compresses
+$H_Q$ to $\bar E I_2$. The full distribution agrees for the
+designated pair. It need not agree for other superpositions.
+For $\Delta V=\langle V\rangle_+-\langle V\rangle_-$, the matrix
+elements connecting levels $0,2$ and $2,4$ of
+$V_1=\omega(a+a^\dagger)^2/4$ give
+\[
+ \Delta V=\tfrac{\omega}{2}(1+\sqrt6).
+\]
+The two states are related by free time evolution through
+$\pi/(2\omega)$ up to a common phase. The trace of the direct
+slice is sensitive to this phase change between energy levels.
 
+The expansion holds on these fixed Schwartz wave functions.
+Indeed the extra real exponent beyond the leading velocity weight is
+$2cr(\xi-|z|^2/2)V-cr^2V^2\le c(\max\{\xi,0\})^2$ since $V\ge0$.
+This bound and polynomially weighted derivatives dominate the
+Taylor and translation remainders uniformly on compact record sets.
+Consequently
+\begin{equation}\label{eq:osccontrast}
+ \frac{T_- -T_+}{T_++T_-}
+ =r\,\Delta V\,
+ \frac{\int M_n M_n'\,d\mu_\epsilon}{\int M_n^2\,d\mu_\epsilon}
+ + O(r^{3/2}).
+\end{equation}
+For $n\ge2$ the quotient of integrals is a weighted average of
+$M_n'/M_n$, with a strictly positive lower bound on each fixed
+compact support. The defect is thus of order $\sqrt{\epsilon}$.
+
+\subsection{A canonical measurement with the same record weights}
+A Gaussian measurement of the canonical source instead uses
+\[
+ L_\xi=e^{-i\epsilon H_Q}\exp[-c(\xi-rH_Q)^2].
+\]
+The continuous measure $\sqrt{2c/\pi}\,d\xi$ gives
+$\int L_\xi^*L_\xi\,d\mu=I$ by spectral calculus. Each outcome
+has the same weight for the two states since its effect is a function
+of $H_Q$. The unbounded support might appear to account for the
+difference from Eq.~\eqref{eq:osccontrast}. We can remove this
+difference in support exactly.
+
+On the three occupied levels a positive three-point rule reproduces
+the entire unread canonical channel, including coherences. This is
+a finite exponential moment calculation, related to the discrete
+transformations in Ref.~\cite{gk}. Write
+\[
+ t=2cr\Omega,\qquad A=e^{t^2/(8c)},\qquad
+ p=\frac{2}{A^2+2A+3},\qquad
+ a_*=\frac{1}{t}\operatorname{arcosh}\!\left(\frac{A^3+A^2+A-1}{2}\right).
+\]
+Use offsets $x_i=-a_*,0,a_*$, weights $w_i=p/2,1-p,p/2$ and
+the reference measure
+\[
+ \mu_\epsilon=\sum_i w_i e^{2cx_i^2}\,\delta_{r\bar E+x_i}.
+\]
+In the product of two Gaussian amplitudes at levels $j,k$, the
+remaining dependence on $x=\xi-r\bar E$ after removal of
+$e^{-2cx^2}$ is $e^{(j+k)tx}$. For $m=0,\pm1,\pm2$,
+\[
+ \sum_i w_i e^{mtx_i}=1-p+p\cosh(mta_*)=A^{m^2}
+ =\sqrt{2c/\pi}\int_{\mathbb R} e^{-2cx^2+mtx}\,dx .
+\]
+The two nontrivial identities follow from
+$p(\cosh(ta_*)-1)=A-1$ and the double-angle formula.
+The unread channel multiplies the $jk$ coherence, apart from
+the unitary phase, by $\exp[-cr^2(E_j-E_k)^2/2]$. In particular
+it preserves trace on the three-level space. The discrete and
+continuous outcome distributions are different.
+
+All three weights are positive and $a_*\to\sqrt{3/(4c)}$.
+Thus one compact interval contains the records for all small steps.
+Using precisely this $\mu_\epsilon$ in Eq.~\eqref{eq:osccontrast}
+still gives a trace defect for $n\ge2$. The prescriptions already
+differ with the inputs, reference weights and endpoint trace fixed.
+This comparison does not select a gravitational measure.
+
+\subsection{A stationary record in one dimension}
 For $n=1$, $M_1$ increases at zero and tends to zero at positive
 infinity. A positive stationary record, or a positive mixture of
 records on opposite sides of a sign change of $M_1'$, makes
 $B_\nu=0$. Such a law is available if the chosen support contains
 the stationary record or the required records of opposite signs.
-This is a leading-blind law, not a proof of completeness.
+This cancels only the leading coefficient.
 For example, at a stationary record $\xi_*$, integration by parts
 gives $M_1''+2c\xi M_1'+cM_1=0$, hence
 $M_1''(\xi_*)/M_1(\xi_*)=-c$. Writing $s=z^2/2$,
@@ -329,23 +403,23 @@ Expansion and taking the squared modulus give
                          \operatorname{Var}_{\xi_*}(s)\bigr)+O(r^3).
 \]
 The variance here is in the leading velocity distribution and
-is independent of $\psi$. The same two oscillator states above
-have difference of $V^2$ expectations
-$\omega^2(18-8\sqrt6)/16\ne0$.
-Thus for a point law at the fixed rescaled record $\xi_*\in S$,
-the optimal common scalar leaves the error
+is independent of $\psi$. For the pair above, multiplying each of the $02,24$ matrix
+elements of $V$ by the sum of the corresponding diagonal entries gives
+$\Delta(V^2)=\omega^2(3+7\sqrt6)/4$. Thus at the fixed point record
+$\xi_*$ the optimal common scalar error is
 \[
  \frac{|t_+-t_-|}{t_++t_-}
- =\frac{c\omega^2(8\sqrt6-18)}{32}\,\epsilon
+ =\frac{c\omega^2(3+7\sqrt6)}{8}\,\epsilon
    +O(\epsilon^{3/2}).
 \]
 This estimate concerns one fixed record. It gives no uniform
 second-order bound over mixtures or step-dependent records.
-The dimension comparison concerns fixed compact supports; the
+The dimension comparison concerns fixed compact supports. The
 unbounded flat scalar oscillator law is not analyzed here.
 
+\subsection{Dependence on the leading velocity coefficient}
 If the highest-velocity coefficient itself depends on $q$, the
-leading mass can instead be a configuration function:
+leading mass can depend on the configuration through
 $m_\xi(q)=\int e^{-c[\xi-F_2(q,z)]^TQ[\xi-F_2(q,z)]}\,dz$.
 For example $F_2(q,z)=(1+q^2)z^2/2$ in one dimension gives
 $m_\xi(q)=M_1(\xi)/\sqrt{1+q^2}$ for $Q=1$. A
@@ -359,7 +433,7 @@ our assumptions on the measure and the principal source are material. A non-scal
 transition weight, changed kinetic action, extended endpoint trace,
 or phase-space construction is outside the scalar test.
 
-\paragraph{From the action to the regulated kernel.}
+\section{From the Einstein action to a regulated kernel}\label{sec:action}
 Use signature $(-+++)$ and units $\hbar=1$. Take the Einstein--Hilbert
 plus matter protoaction of Ref.~\cite{owd}, with zero cosmological
 term,
@@ -397,7 +471,7 @@ In the coefficient $c$, $D_2$ is the scalar coupling in Eq.~(26),
 rather than the matrix in the trade-off inequality. This is the bare
 branch exponent, not a derivation of its functional measure.
 The Lorentzian tensor in (26) is not positive semidefinite on
-all symmetric tensors; Ref.~\cite{owd} invokes positivity on physical
+all symmetric tensors. Ref.~\cite{owd} invokes positivity on physical
 local degrees of freedom. We use only regulated velocity coercivity,
 not a proof of positivity on the physical gravitational state space.
 
@@ -444,7 +518,7 @@ short cell of duration $\epsilon$, the real quartic term is of
 order one when $y-q=\epsilon^{3/4}z$. On this scale the ordinary
 quadratic kinetic phase is of order $\sqrt{\epsilon}$. The
 block-diagonal spatial record and $F_2$ have zero contraction
-with the mixed $F_1$; the term $-cF_1^T QF_1$ gives the positive
+with the mixed $F_1$. The term $-cF_1^T QF_1$ gives the positive
 mixed-current contribution to the exponent.
 
 For clarity the normal/spatial decomposition for any symmetric
@@ -458,8 +532,8 @@ residual is
  \end{split}
 \]
 For $\beta<1/4$ both $a$ and $d$ are positive. The spatial
-completion induces the affine record change in the next section;
-it is not a removal of the normal residual. In
+completion induces the affine record change in the next section
+and leaves the normal residual in the exponent. In
 Section~\ref{sec:effect} the symbol $F_0$ is used afresh for the
 whitened \emph{quadratic} spatial source, not the
 velocity-independent $F_0(q)$ of the general criterion.
@@ -474,8 +548,9 @@ this bare kernel. It does not establish that these preparations or
 the chosen pairing are admitted by a fully reduced gravitational
 instrument.
 
-\section{Time slice and claim}
-Use a spatial torus of volume one, with volume-normalized Fourier modes. In units $\hbar=1$, each of four real species uses the same translation-invariant finite real Fourier space (complete sine/cosine pairs) containing the constant and the sine and cosine pairs at $k e_i$, $i=1,2,3$, $k\ne0$. The combined coordinate is $q\in\mathbb R^n$ in kinetic-orthonormal coordinates. Use positive quadrature weights $h_x$ exact for the products entering the spatial energy, including the quartic potential. The velocity evaluation map is injective. Let $U$ be a real polynomial of degree at most four, with a mass term $m^2\phi^2/2$ and positive self-quartic in one species. Here $m^2$ is the second derivative of the single-species restriction of $U$ at zero. Mixed interactions may be present. The canonical energy is $-\Delta_q/2+\mathcal V(q)$, where $\mathcal V=\sum_x h_x(Y_x/2+U_x)$ and $Y=\sum_s|\nabla\phi_s|^2$.
+\section{A uniform trace defect for four scalar fields}\label{sec:first}
+\subsection{Regulator and prepoint prescription}
+Use a spatial torus of volume one, with volume-normalized Fourier modes. In units $\hbar=1$, each of four real species uses the same translation-invariant finite real Fourier space (complete sine/cosine pairs) containing the constant and the sine and cosine pairs at $k e_i$, $i=1,2,3$, $k\ne0$. The combined coordinate is $q\in\mathbb R^n$ in kinetic-orthonormal coordinates. Use positive quadrature weights $h_x$ exact for the products entering the spatial energy, including the potential. The velocity evaluation map is injective. Let $U$ be a real polynomial of degree at most four, such that $U(q_c)>U(0)$ for some constant profile $q_c$ in one species. Write $m^2$ for the second derivative of the restriction of $U$ to that species at zero (this notation does not require $m^2>0$). Mixed interactions may be present. The canonical energy is $-\Delta_q/2+\mathcal V(q)$, where $\mathcal V=\sum_x h_x(Y_x/2+U_x)$ and $Y=\sum_s|\nabla\phi_s|^2$.
 
 On the common core $C_c^\infty(\mathbb R^n)$ write $\phi_s(x)=\sum_l e_l(x)q_{sl}$ and $\pi_s(x)=-i\sum_l e_l(x)\partial_{q_{sl}}$ with real orthonormal modes $e_l$. The canonical pointwise operators used to match the preparations are
 \[
@@ -493,7 +568,7 @@ For each such regulator, $S_0$ and $\beta<1/4$, there exist a finite $e_0>0$, $H
 \]
 \end{theorem}
 The input list depends on the fixed regulator and support bound. Correlations among cells, atoms of the measure and dependence on the time step are allowed.
-\section{Short-time effect}\label{sec:effect}
+\subsection{Short-time effect}\label{sec:effect}
 Put $y-q=\epsilon^{3/4}z$ and denote by $z(x)$ the four species evaluations at $x$. Write $X_z=|z(x)|^2$ and define record-space vectors
 \begin{align*}
  F_0&=(0,\kappa\sqrt h(1-2\beta)X_z/(2\sqrt a))_x,\\
@@ -527,7 +602,7 @@ The $G_0$ term contributes only the bounded scalar $b_{H,\nu}$. Direct substitut
 \end{align*}
 Here the error is uniform in the measure for each fixed input. Indeed injectivity and $d>0$ give a tail bound $\exp(-b|z|^4+C|z|^2+C)$ with $b>0$ on compact incoming support. The order-$\sqrt\epsilon$ exponent and its first two $q$ derivatives there grow at most quadratically in $z$. Taylor remainders are integrable uniformly for small $\epsilon$. To expand the translated input and amplitude in outgoing $L^2$, translate their product by $\epsilon^{3/4}z$. The first derivative integrates to zero by parity. The second derivative remainder has norm $O(\epsilon^{3/2})$ by the same envelope and translation invariance of the norm. Squaring the resulting amplitude gives the displayed trace. Continuity and strict positivity give $\inf_{S_0}M_0>0$ and $Z=\sum Z_x\ge Z_*>0$ independently of $\nu$. All coefficients of $B_\nu$ are uniformly bounded.
 
-\section{A separating functional and its quantum preparations}
+\subsection{A separating functional and its quantum preparations}\label{sec:sep}
 For a polynomial $B$ of degree at most four let $Q(B,f)$ denote its quadratic coefficient along $\lambda f$. With $D_f B=B(f)+B(-f)-2B(0)$, it equals $(16D_fB-D_{2f}B)/24$. Choose a constant single-species profile $q_c$ with $u_*=U(q_c)-U(0)>0$. For the six profiles $f=\sqrt2\sin(kx_i),\sqrt2\cos(kx_i)$ in that species, the squared profiles sum to six and the gradient outer products sum to $2k^2I$. Thus the trace-free term cancels at each cell. Put $D=\sum(Z_x-P_x)$ and $A=-2k^2(6\beta-1)+6(1-4\beta)m^2$. Polynomial evaluation gives
 \[
  B_\nu(q_c)-B_\nu(0)=2c(1-4\beta)u_*D,\qquad
@@ -537,7 +612,7 @@ The surviving coefficient uses $2(6\beta-1)+3(1-4\beta)=1$. Subtracting $A/[2(1-
 
 To realize the evaluations, choose real normalized smooth bumps $\chi_j$ about $q_j$. Average over a finite subgroup of translations fine enough to kill all nonconstant Fourier harmonics in the retained energy and current densities. The preceding identity holds under each translation. Uniform continuity of the bounded family of polynomials on these finitely many compact neighborhoods lets us choose widths so that the signed average differs from $ck^2Z$ by at most $ck^2 Z_*/2$, for every $\nu$.
 
-Let $e_j$ be the total mean energy of $\chi_j$. Choose $e_0>\max(0,\max_j e_j)$ and modulate each bump by $\exp(i\sqrt{2(e_0-e_j)}p_0\cdot q)$ for a fixed unit vector $p_0$. Reality of the bump makes the kinetic cross term vanish. Each modulated bump now has mean energy $e_0$ and the same position density as before. Average each density operator over the translation subgroup and over complex conjugation. Translation makes its mean energy density spatially constant; conjugation cancels its mean momentum current. These operations preserve total energy and the required signed bound. This fixes the states and $H$ independently of $\epsilon$.
+Let $e_j$ be the total mean energy of $\chi_j$. Choose $e_0>\max(0,\max_j e_j)$ and modulate each bump by $\exp(i\sqrt{2(e_0-e_j)}p_0\cdot q)$ for a fixed unit vector $p_0$. Reality of the bump makes the kinetic cross term vanish. Each modulated bump now has mean energy $e_0$ and the same position density as before. Average each density operator over the translation subgroup and over complex conjugation. Translation makes its mean energy density spatially constant. Conjugation cancels its mean momentum current. These operations preserve total energy and the required signed bound. This fixes the states and $H$ independently of $\epsilon$.
 
 Consequently $\sum_j l_j\tr(\rho_j B_\nu)\ge ck^2Z_*/2$. Because $\sum l_j=0$, their positive and negative masses both equal $L=\sum_{l_j>0}l_j>0$. Form $\rho_+=L^{-1}\sum_{l_j>0}l_j\rho_j$ and $\rho_-=L^{-1}\sum_{l_j<0}(-l_j)\rho_j$. Both are fixed finite-rank states in the same mean constraint fiber. Their coefficient expectations differ by at least $ck^2 Z_*/(2L)$. The spread of these two divided traces exceeds a positive constant times $\sqrt\epsilon$ for sufficiently small $\epsilon$. Since $t_j\to1$ uniformly, balancing the largest and smallest errors gives
 \[
@@ -553,7 +628,7 @@ components. We now impose a spectral cutoff on the preparations themselves.
 
 \begin{theorem}\label{thm:cap}
 Under the four-species hypotheses of Theorem~\ref{thm:main}, suppose also
-$U(\varphi)\ge u|\varphi|^4-C_0$ for some $u>0$ in all species directions.
+$U(\varphi)\ge u_2|\varphi|^2-C_0$ for some $u_2>0$ in all species directions.
 For each fixed regulator and leading record set $S_0$ there exist $e_0>0$, $H=\sqrt{\kappa e_0/3}$, a finite spectral cap $L_*$ and a two-dimensional subspace
 $\mathcal C\subset\operatorname{ran}P_{L_*}$, where
 $P_L=\mathbf1_{(-\infty,L]}(H_Q)$, with an orthonormal basis
@@ -562,9 +637,23 @@ every allowed compact record law. If $P$ projects onto $\mathcal C$, then
 \[
  P\widehat e(x)P=e_0P,\qquad P\widehat J_i(x)P=0
 \]
-as forms at every $x$. The same construction applies to the affine
+as forms at every $x$. Moreover, for every energy eigenprojection
+$\Pi_E=\mathbf1_{\{E\}}(H_Q)$,
+\[
+ \Pi_E|\psi_+\rangle\langle\psi_+|\Pi_E
+ =\Pi_E|\psi_-\rangle\langle\psi_-|\Pi_E.
+\]
+The two basis states thus agree on all energy-block-diagonal
+effects, including in degenerate eigenspaces. This concerns outcome
+probabilities alone. The conditional output states may differ.
+The value of $e_0$
+may be prescribed above a finite threshold depending on the
+regulator and $S_0$.
+The same construction applies to the affine
 matter interpolation below for any subsequently fixed compact profile set
-whose leading records at this $H$ lie in $S_0$. In either prescription the bound also holds after an outgoing
+whose leading records at this $H$ lie in $S_0$. The measure in
+this case is any finite nonzero positive scalar measure on that
+profile set. In either prescription the bound also holds after an outgoing
 projection onto $\mathcal C$ or onto $\operatorname{ran}P_{L_*}$.
 \end{theorem}
 
@@ -576,46 +665,77 @@ variables take
  N=1+rs\,b(x),\qquad Y^i_{\rm sh}=rs\,w^i(x),\qquad
  \gamma=e^{2Ht}\exp[t^2 B(x)/(2r)] .
 \]
-The profiles range over a fixed compact set in a finite Fourier space;
+The profiles range over a fixed compact set in a finite Fourier space.
 $B$ is symmetric trace-free and transverse at nonzero spatial modes.
 The common final surface is $t=\epsilon$. Integrate the branch action
 over this cell with volume density $N\sqrt\gamma$ and the same spatial
 quadrature. Here and below $\sqrt\gamma=\sqrt{\det\gamma_{ij}}$.
 These are explicit choices of metric histories and matter paths.
 
+An effect commuting with $H_Q$ cannot detect a change of relative
+phase between energy eigenspaces. This is the familiar symmetry
+restriction on the information in a measurement \cite[Sec.~V.A.1]{modes}.
+The issue here is whether the same phase change can preserve the
+pointwise normal means while separating the trace weights uniformly.
+
 \begin{proof}
+\emph{Uniform damping.}
 We first extend the short-time expansion to inputs with spectral
-support below a finite energy. In an orthonormal frame, completion
-of the spatial square gives
-$Q_\beta(R)\ge dR_{nn}^2-2|R_{ni}|^2$, with $R=G-\kappa T$ and the
-last norm summed over $i$. The normal components of $G$ are bounded
-uniformly in both prescriptions. Write $U_+=U+C_0$ and take $X,Y$
-in the normal frame. Since $|J|^2\le XY$, Young's inequality gives
+support below a finite energy. For canonical scalar stress, let
+$A_{\mu\nu}=\sum_s\partial_\mu\phi_s\partial_\nu\phi_s$ in an
+orthonormal frame. As an ordinary real matrix $A$ is positive
+semidefinite. The mixed matrix $g^{-1}A$ has the same characteristic
+polynomial as the symmetric matrix $A^{1/2}g^{-1}A^{1/2}$.
+Its eigenvalues $a_i$ are real, with at least one nonpositive
+and one nonnegative, by inertia or the presence of a zero eigenvalue.
+Write $s_0=\sum_i a_i/2+U$ and $t_i=a_i-s_0$ for the eigenvalues
+of the mixed stress. Then
 \[
- Q_\beta(R)\ge c_1 X^2+c_2 U_+^2-C_1Y^2-C_2
+ Q_\beta(T)\ge \min(1,1-4\beta)\sum_i t_i^2 .
 \]
-with positive $c_i$, uniformly in the spatial components of $G$.
-Indeed $R_{nn}=G_{nn}+\kappa C_0-\kappa[(X+Y)/2+U_+]$.
-In the fixed spatial space, injectivity bounds the sum of $|\phi|^8$
-below by a positive multiple of $|q_s|^8$, while the sum of $Y^2$ is
-at most $C|q_s|^4$. The shift in
-$v=(r^{-1/2}z(x)-Y^i_{\rm sh}\partial_i\phi)/N$
-costs at most $Cr^4|q_s|^4$ when bounding
-$r^{-2}|z|^4$ by the spatial sum of $X^2$ plus this error.
-Absorb fourth powers into eighth powers and use
-$q=\int_0^1(4-6s)q_s\,ds$. The integrated residual satisfies
+This trace-of-powers estimate does not require diagonalizability.
+Choosing an $a_i$ of sign opposite to $s_0$ gives
+$|s_0|\le(\sum_i t_i^2)^{1/2}$. Since
+$U=-s_0-\sum_i t_i/2$ and $Y-X=\sum_i t_i+4s_0$,
+we obtain the pointwise estimate
+\[
+ Q_\beta(T)\ge \frac{\min(1,1-4\beta)}{40}
+                  \bigl[U^2+(X-Y)^2\bigr].
+\]
+The estimate uses the scalar form of the stress tensor.
+
+On the fixed spatial space and compact metric-profile set,
+$N$, the spatial metric and the volume are uniformly comparable
+to their initial values. Exact initial quadrature gives
+$\sum h_x U_x\ge u_2|q_s|^2-C_0$,
+$\sum h_x Y_x\le C|q_s|^2$ and
+$|\dot q|^2\le C(\sum h_x X_x+|q_s|^2)$
+by the normal-velocity relation with bounded shift.
+Jensen's inequality therefore bounds
+$|q_s|^4+|\dot q|^4+\sum h_x U_x^2$ by
+$C[1+\sum h_x(U_x^2+(X_x-Y_x)^2)]$.
+The sum of squared Euclidean stress components is bounded by
+$C[|q_s|^4+|\dot q|^4+\sum h_x U_x^2]$.
+Young's inequality absorbs the residual's $G$--$T$ cross term
+into the positive stress estimate, at cost
+$C\sum h_x\|G_x\|_{\rm Euc}^2=O(r^{-2})$ for compact rescaled
+profiles. Inserting $\dot q=r^{-1/2}z$, integrating the cell
+with its comparable volume density and using
+$q=\int_0^1(4-6s)q_s\,ds$ now gives
 \[
  \int_0^\epsilon\!dt\sum_x h_x N\sqrt\gamma\,Q_\beta(R)
- \ \ge\ b_1|z|^4+b_2 r^2|q|^8-Cr^2 .
+ \ \ge\ b_1|z|^4+b_2 r^2|q|^4-C .
 \]
-For the prepoint rule the same estimate follows by evaluating the
-integrand throughout at $q$, with lapse one and zero shift.
+For prepoint use the incoming $q$ throughout.
+In particular the bound holds for massive free scalar fields without
+assuming quartic lower growth of $U$.
 
+\emph{Expansion on affine histories.}
 To see which part of the order-$r$ effect changes with interpolation,
 set $L_{ij}=B_{ij}/2-Hb\delta_{ij}-\partial_{(i}w_{j)}$.
 The extrinsic curvature $(\dot\gamma-\mathcal L_{Y_{\rm sh}}\gamma)/(2N)$
 has mixed components $H I+rs L+O(r^2)$. The Gauss--Codazzi identities then give
-$G_{nn}=3H^2+O(r)$, $G_{ni}=O(r)$; the time derivative of the
+$G_{nn}=3H^2+O(r)$, $G_{ni}=O(r)$. The time derivative of the
 extrinsic curvature gives
 $G_s=(L-I\tr L)/r+O(1)$. The bounded subleading curvature depends only
 on the metric. Use $L-I\tr L$ in the leading whitened record $\xi$
@@ -649,7 +769,8 @@ $r^{3/2}|z|\,\|\nabla f\|_2$ for each polynomial times the input
 $f$. These bounds justify integration in outgoing $L^2$ for any fixed
 input with all polynomially weighted first Sobolev norms finite.
 
-Confinement gives $\mathcal V(q)\ge c|q|^4-C$. The Hamiltonian
+\emph{Regularity below the cutoff.}
+Confinement gives $\mathcal V(q)\ge u_2|q|^2-C$. The Hamiltonian
 defined by its lower-bounded form has compact resolvent by the tail
 bound and local Rellich compactness. Its eigenvectors have the required
 weighted norms. Indeed, testing the eigenvalue equation at energy $E$
@@ -659,75 +780,115 @@ with $w^2\psi$, $w=\min(\langle q\rangle^m,N_0)$, gives
  \int(\mathcal V-E)|w\psi|^2\,dq
  =\tfrac12\int|\nabla w|^2|\psi|^2\,dq .
 \]
-Sending $N_0$ to infinity gives two additional powers of $\langle q\rangle$
-in the $L^2$ moment and a weighted gradient bound at each induction step,
-beginning at $m=0$.
+Using the already established moment at $m$ on the right and in
+the bounded negative part of the left, sending $N_0$ to infinity
+gives one additional power of $\langle q\rangle$ in the $L^2$
+moment and a weighted gradient bound at $m$. Beginning at $m=0$,
+induction gives every finite polynomial moment and weighted
+first Sobolev norm.
 
-We now construct pure witnesses. Group the profiles of the signed
-evaluation by their spatial translation orbits and add their weights
-on each orbit. Haar averaging $B_\nu$ over translations preserves
-the separating identity. Distinct orbits in this finite list are
-disjoint compact sets. In disjoint invariant neighborhoods choose
-real normalized smooth bumps $\chi_j$, obtained by averaging a
-nonnegative bump over translations. Their widths can be fixed so
-that the signed expectation of $B_\nu$ exceeds $ck^2Z_*/2$ for every
-law. Choose $e_0$ above all bump energies and above six eigenvalues
-(counting multiplicity) in the translation-invariant sector.
-This sector contains infinitely many independent functions of a
-constant mode times invariant envelopes and has compact resolvent.
+\emph{Realization of the separating functional.}
+We now construct pure witnesses with the same entire energy
+distribution. Let $\ell$ be the signed evaluation of
+Section~\ref{sec:sep}.
+Write $\overline B_\xi$ for the Haar average of $B_\xi$ under
+spatial translations of the Fourier coordinates. The signed
+identity holds after translating all its profiles, so
+$\ell(\overline B_\xi)=ck^2 Z_\xi$, where
+$Z_\xi=\sum_x Z_{\xi,x}\ge Z_*>0$.
+On invariant matter vectors the matrix elements of $B_\xi$
+and $\overline B_\xi$ agree.
 
-Modulate each bump as in Theorem~\ref{thm:main}, now choosing $p_0$
-in a constant mode. The resulting $w_j$ remain translation invariant.
-In each sign group take the coherent sum
-$\sum_j\sqrt{|l_j|/L}\,w_j$, where $L$ is the common positive or
-negative mass after grouping. Disjoint supports eliminate all cross
-terms of multiplication operators and of the differential operator
-$H_Q$. The two columns define an isometry $W$ from $\mathbb C^2$ with
-$W^*H_QW=e_0I_2$ and a strictly positive uniform difference of
-$B_\nu$ expectations. For invariant columns every local stress matrix
-element is constant in $x$. Spatial integration gives $H_Q$ for the
-energy and the translation generator (up to sign) for the current.
-The latter annihilates each invariant column.
+The confining real Schr\"odinger operator $H_Q$ has a unique
+normalized strictly positive ground state $g$ of energy $E_g$.
+Indeed a nonnegative ground minimizer is obtained by taking
+the modulus. Elliptic regularity and the Harnack principle
+give strict positivity. A second real ground eigenfunction
+orthogonal to $g$ would change sign, whereas its modulus
+would also be a strictly positive ground eigenfunction.
+Uniqueness and translation symmetry make $g$ invariant.
+The invariant sector is infinite dimensional (it contains
+functions of a constant mode times invariant envelopes) and
+has compact resolvent.
 
-It remains to preserve the \emph{whole} energy matrix at finite
-spectral cutoff. The isometry
-$W_\Lambda=P_\Lambda W(W^*P_\Lambda W)^{-1/2}$ converges columnwise
-in the form norm of $H_Q+C'$ to $W$. Its energy matrix $M_\Lambda$
-therefore converges to $e_0 I_2$. Fix disjoint low and high spectral
-bands in the invariant sector, each of dimension at least six,
-separated from $e_0$ on opposite sides by a fixed $\eta>0$.
-Take $\Lambda$ above both bands. In each band orthogonality to the
-columns of $W_\Lambda$ and $H_QW_\Lambda$ imposes at most four
-linear conditions. Select two orthonormal vectors in the remaining
-space and diagonalize their compressed energy. Their form norms are
-uniformly bounded by the fixed bands.
-
-In a basis diagonalizing $M_\Lambda$, let $v_i$ denote the corresponding
-vectors in the range of $W_\Lambda$, of mean energies $E_i$. Pair each $v_i$ with a
-distinct auxiliary vector $u_i$ from the opposite band, of mean
-energy $E_i^{\rm aux}$. Replace $v_i$ by
+Let $\mathcal P$ be the real space of invariant polynomials
+of degree at most four. The linear map
 \[
- \sqrt{1-s_i}\,v_i+\sqrt{s_i}\,u_i,\qquad
- s_i=\frac{e_0-E_i}{E_i^{\rm aux}-E_i}
- \le \frac{\|M_\Lambda-e_0 I_2\|}{\eta},
+ \mathcal P/\mathbb R1\longrightarrow L^2,\qquad
+ [b]\longmapsto (I-|g\rangle\langle g|)b g
 \]
-taking $s_i=0$ for equality. Hilbert and energy cross terms vanish
-by construction. Rotating back gives an isometry $V$ with
-$V^*H_Q V=e_0 I_2$, arbitrarily close to $W$ in form norm.
-The uniform form bound $|B_\nu(q)|\le C(1+|q|^4)$ allows a single
-finite $\Lambda=L_*$ retaining a positive gap for every $\nu$.
-Translation invariance gives the two pointwise compression identities
-on its range. The ket expansion gives the trace gap on the columns of
-$V$ with uniform $O(r^{3/2})$ remainder. Either stated outgoing
-projection removes an amplitude of norm $O(r)$ and hence changes the
-squared norm only by $O(r^2)$.
+is injective by strict positivity of $g$, with a finite-dimensional
+real invariant image $\mathcal X$. The eigenvector moment bounds
+above ensure that every image is in $L^2$.
+Let $R_\Lambda$ project onto invariant eigenvectors with
+$E_g<E\le\Lambda$. Its restriction to $\mathcal X$ converges
+uniformly to the identity on the unit sphere, hence is injective
+there for a sufficiently large fixed $\Lambda$. Since $\ell(1)=0$,
+represent the induced real linear functional on $R_\Lambda\mathcal X$
+by its Riesz vector $\eta\ne0$. Then the normalized real invariant
+vector $\chi=\eta/\|\eta\|$ satisfies, for all $b\in\mathcal P$,
+\[
+ \langle\chi,b g\rangle=\frac{\ell(b)}{\|\eta\|}.
+\]
+In particular $\chi$ has finite spectral support, disjoint
+from the ground state, and realizes the separating functional
+exactly.
+
+\emph{Matching energy blocks and normal sources.}
+Put $E_\chi=\langle\chi,H_Q\chi\rangle$ and choose any
+$e_0>\max(0,E_\chi)$. Choose a finite invariant spectral band
+above $\max(\Lambda,e_0)$ of dimension greater than
+$\dim\mathcal P$. In it select a real unit vector $h_1$
+orthogonal to all $b g$, $b\in\mathcal P$. Its mean energy
+$E_1$ exceeds $e_0$. Choose a real invariant unit eigenvector
+$h_2$ with eigenvalue $E_2$ above that band. Set
+\[
+ \begin{split}
+ p&=\frac{e_0-E_\chi}{E_1-E_\chi},\qquad
+ s=\frac{e_0-E_g}{E_2-E_g},\\
+ v&=\sqrt{1-p}\,\chi+\sqrt p\,h_1,\qquad
+ u=\sqrt{1-s}\,g+i\sqrt s\,h_2.
+ \end{split}
+\]
+Both parameters lie strictly between zero and one. The two
+unit vectors $u,v$ have disjoint spectral supports and the same
+mean energy $e_0$. Their span $\mathcal C$ compresses $H_Q$ to
+$e_0I_2$, and lies below the cap $L_*=E_2$. The orthonormal
+columns $\psi_\pm=(u\pm v)/\sqrt2$ differ by a sign on the
+spectral support of $v$ and nowhere else, establishing the
+claimed equality in every energy block. For invariant columns,
+local source matrix elements are constant in $x$. Integration
+gives $H_Q$ for energy and the translation generator (up to
+sign) for current. The latter annihilates the entire invariant
+sector, giving the two pointwise compression identities.
+
+For any real multiplication polynomial $B$ of degree at most
+four, write $\Delta\langle B\rangle$ for its expectation in
+$\psi_+$ minus that in $\psi_-$. The imaginary high-band
+component of $u$ has zero real cross term with $Bv$. The
+$h_1$ term is orthogonal to $\overline B g$. Thus
+\[
+ \Delta\langle B\rangle=F\,\ell(\overline B),\qquad
+ F=\frac{2\sqrt{(1-p)(1-s)}}{\|\eta\|}>0.
+\]
+For $B_\xi$ this gives $Fck^2 Z_\xi$ for every record, and
+therefore a uniform positive contrast for every allowed law.
+All choices are made before the law and step are chosen.
+The leading nonscalar multiplier does not depend on $H$.
+The normal offset contributes a common scalar. The spectral-state
+expansion above gives the trace gap with uniform
+$O(r^{3/2})$ remainder in either stated slice. Either outgoing
+projection removes an amplitude of norm $O(r)$ and changes
+the squared norm only by $O(r^2)$.
 \end{proof}
+Here and below, the term \emph{code} refers to the two-dimensional
+input subspace $\mathcal C$. We assume no error-correction property.
 The cutoff $L_*$ is an existence bound for this initial Hamiltonian.
 Its value can depend on the spatial regulator and compact record set.
 Admissibility at a prescribed small energy or under local Einstein
 constraints requires a separate argument.
 
-\paragraph{Sharp rate at fixed mean energy.}
+\subsection{Sharp rate at fixed mean energy}\label{sec:sharp}
 For the nonlinear one-cell prescription of Theorem~\ref{thm:cap},
 let $\mathcal F_{e_0}$ be all normalized matter states of mean energy
 $e_0$ under the initial $H_Q$. With $e_0$ and $H$ chosen in that theorem,
@@ -742,9 +903,17 @@ density and vanishing mean current. In particular no variance bound
 is needed for the upper estimate. The constants may depend on the
 fixed spatial regulator, compact profile set and $e_0$.
 
-Here is the upper bound. Put $\delta=r^{3/2}$, $W(q)=1+|q|^4$ and
-$K=H_Q+C_0'\ge I$, choosing $C_0'$ so its form controls both $W$
-and the kinetic form up to constants. Write $A(y,q)$ for the ket
+Here is the upper bound. Put $\delta=r^{3/2}$ and use the weight
+$W(q)=1+|q|^2+\sum_x h_x(U_x(q)+C_0)$,
+with $U_x+C_0\ge0$. The form of $K=H_Q+C_0'\ge I$ controls
+$W$ and the kinetic form up to constants. All derivatives of $W$
+of order at least two are bounded by $C(1+|q|^2)$.
+Positivity of $W(q\pm e_i)$ and the polynomial Taylor formula
+then bound $|\partial_i W(q)|$ by $CW(q)$. Consequently
+$W(q+t)\le CW(q)(1+|t|)^4$ for every $q,t$.
+This also bounds each $U_x(q_s)$ by
+$CW(q)(1+|z|)^4$ along the affine path.
+Write $A(y,q)$ for the ket
 kernel divided by its leading mass at a fixed profile. Its leading
 term is the positive convolution kernel
 $L(y,q)=\delta^{-n}f_\xi(z)/M_0(\xi)$, $z=(y-q)/\delta$, of unit mass.
@@ -760,15 +929,16 @@ gradient and potential terms $rS,rY,rU$ are bounded by
 $CrW(q)(1+|z|)^m$ for some fixed $m$. The errors in the scaled
 normal and spatial residuals obey the same bound. Their squared
 errors retain a single factor $rW(q)$, since $rW(q)\le1$.
-The mixed components enter only through their square:
+The mixed components enter through the square
 $r^2|J|^2\le CrW(q)(1+|z|)^{m'}$, by $|J|^2\le XY$.
 The $O(r)$ change of volume density and the scalar phase obey the
 same estimate for the exponent error. Interpolating between the
 exact and leading exponents as above absorbs the polynomial in $z$
 into a quartic tail. For $rW(q)>1$ the first kernel bound suffices.
 
-For clarity, the row integral of $|A|$ is at most $1+CrW(y)$, and
-its column integral is at most $1+CrW(q)$. The first kernel bound
+For clarity, the weight transport bound just proved implies that
+the row integral of $|A|$ is at most $1+CrW(y)$, and its column
+integral is at most $1+CrW(q)$. The first kernel bound
 also gives $\int |A(y,q)|W(y)\,dy\le CW(q)$. Cauchy--Schwarz in
 $q$ followed by integration in $y$ therefore yields
 $\|A\psi\|^2\le\|\psi\|^2+Cr\langle W\rangle_\psi$.
@@ -792,7 +962,9 @@ The one-step bound alone gives no lower bound for a product of
 kernels. Errors could cancel when one integrates the intermediate
 quantum configurations. We can control that integration for the
 following synchronous metric histories. Take the confining four-field
-regulator of Theorem~\ref{thm:cap}, lapse one and shift zero. Put
+regulator of Theorem~\ref{thm:cap}, with the additional stronger
+bound $U(\varphi)\ge u_4|\varphi|^4-C_0$, $u_4>0$.
+Set lapse one and shift zero. Put
 $\epsilon=r^2$, $m=\lfloor\theta/r\rfloor$, $t_j=j r^2$.
 Let $B(t,x)=B_j(x)$ on cell $j$, with $B_j$ in a fixed nonempty
 compact set of symmetric spatial profiles in a finite Fourier space.
@@ -884,14 +1056,14 @@ The argument uses compactly supported packets. It gives a
 shrinking-duration result under joint time refinement and leaves
 the fixed-positive-time limit open.
 
-\section{Species count and an unrestricted flat law}
-With $N$ real scalar species sharing the kinetic mode space, the angular average is $E_\xi(X_z)|g|^2/N$. For one species this is a pointwise identity. All other terms are independent of $N$ at fixed $P_x,Z_x$. Hence $(1-4\beta)Z_x/2$ in the gradient coefficient becomes $(2/N-2\beta)Z_x$. Relative to four species the six-profile sum acquires $6ck^2(2/N-1/2)Z$. The same subtraction now yields $ck^2(12/N-2)Z$. Reversing the sign of the functional when necessary proves the two-preparation theorem for every positive integer $N\ne6$. At six this particular coefficient vanishes.
+\section{Species count and an unrestricted flat law}\label{sec:flat}
+With $N$ real scalar species sharing the kinetic mode space, the angular average is $E_\xi(X_z)|g|^2/N$. For one species this is a pointwise identity. All other terms are independent of $N$ at fixed $P_x,Z_x$. Hence $(1-4\beta)Z_x/2$ in the gradient coefficient becomes $(2/N-2\beta)Z_x$. Relative to four species the six-profile sum acquires $6ck^2(2/N-1/2)Z$. The same subtraction now yields $ck^2(12/N-2)Z$. Reversing the sign of the functional when necessary proves the compact-packet claim of Theorem~\ref{thm:main} for every positive integer $N\ne6$. At six this particular coefficient vanishes.
 
 Consider separately $d\mu=d\xi$ on the whole Euclidean record space, for any $N\ge1$. Write $L(z)=\kappa^2d\sum h_x X_z^2/4$. Injectivity and finite dimension imply $L(z)\ge b|z|^4$ and $|F_0(z)|^2\le B|z|^4$. Using $|\xi|^2\le2|\xi-F_0|^2+2B|z|^4$ gives
 \[
  |\xi-F_0(z)|^2+L(z)\ge\alpha(|\xi|^2+|z|^4),\qquad\alpha>0.
 \]
-On each compact input support the order-$\sqrt\epsilon$ perturbation and its first two coordinate derivatives are bounded by $C(1+|\xi|+|z|^2)$. Absorbing the perturbation into half the coercive exponent gives an integrable Gaussian in the record and quartic tail in the displacement, also after multiplication by any fixed polynomial. The same translation and Taylor estimates therefore hold directly in $L^2(d\xi\,dy)$ by integrating the translated compact input norms in $z$. In particular $0<\int M_0^2d\xi<\infty$; no division by a uniform pointwise lower bound on $M_0$ at infinity is required.
+On each compact input support the order-$\sqrt\epsilon$ perturbation and its first two coordinate derivatives are bounded by $C(1+|\xi|+|z|^2)$. Absorbing the perturbation into half the coercive exponent gives an integrable Gaussian in the record and quartic tail in the displacement, also after multiplication by any fixed polynomial. The same translation and Taylor estimates therefore hold directly in $L^2(d\xi\,dy)$ by integrating the translated compact input norms in $z$. In particular $0<\int M_0^2d\xi<\infty$. This avoids a uniform pointwise lower bound on $M_0$ at infinity.
 
 Under the normalized joint weight $f_\xi(z)f_\xi(w)d\xi\,dz\,dw$, the mean of $\xi$ conditional on $z,w$ is $(F_0(z)+F_0(w))/2$ by completion of the Gaussian square. Exchange of $z,w$ gives $P_x=(1-2\beta)Z_x/(2a)$, so $Z_x-P_x=-Z_x/(6a)$. Consequently
 \[
@@ -919,14 +1091,14 @@ normal energy and current residuals in the terminal quantum trace.
 A matter- and metric-dependent density in Eq.~(4) of Ref.~\cite{owd}
 would enter inside this integral, before completion of the square.
 
-\section{Interpretation and physical scope}
+\section{What the record measures}
 \label{sec:physical}
 
-\paragraph{Which source data are matched?}
+\subsection{Which source data are matched?}
 For the prepoint prescription, retain the incoming energy offset
 $G_0/\kappa=e_0$. Up to a scalar, the real order-$r$ multiplier
 decomposes according to the completed spatial square and the
-remaining normal residual:
+remaining normal residual as follows.
 \begin{align*}
  B_\xi^{\rm s}&=2c E_\xi[(\xi-F_0)\cdot F_g],\\
  B_\xi^{\rm n}&=c\sum_x Z_{\xi,x}
@@ -943,21 +1115,37 @@ $\ell(U)=(6\beta-1)k^2/(1-4\beta)$. Consequently
  \ell(B_\xi^{\rm s})=0,\qquad
  \ell(B_\xi^{\rm n})=ck^2\sum_x Z_{\xi,x}>0.
 \]
-These identities also hold after translating all profiles. In
-the packet construction the spatial difference can be made
-arbitrarily small by continuity on the profile neighborhoods.
-The normal difference approaches
+These identities also hold after translating all profiles.
+For the packet witnesses of Theorem~\ref{thm:main}, the spatial
+difference can be made arbitrarily small by continuity on the
+profile neighborhoods, while the normal difference approaches
 $ck^2\sum_x Z_{\xi,x}/L$, with $L$ the positive signed mass in
-Theorem~\ref{thm:main}. The spectral approximation of
-Theorem~\ref{thm:cap} preserves these estimates by the quartic
-form bound. Thus the packet widths and spectral cap can be fixed
-so that the magnitude of the spatial difference is less than
-half the uniform lower bound on the normal difference. Exact
-annihilation is a property of the signed evaluation; the quantum
-preparations satisfy a strict inequality.
+that theorem. For the finite spectral witnesses the isolation
+is exact: since the Riesz construction represents $\ell$ on
+the whole invariant polynomial space,
+\[
+ \Delta\langle B_\xi^{\rm s}\rangle=0,\qquad
+ \Delta\langle B_\xi^{\rm n}\rangle=Fck^2\sum_x Z_{\xi,x}>0.
+\]
+Here $F>0$ is the common factor in the spectral-code proof.
+This identifies the normal residual as the source of the
+leading contrast for this particular pair.
+
+Equal energy-block densities need not imply equal spatial
+stress. In fact, using $3\widehat e-\operatorname{tr}_s
+\widehat T=2Y+6U$ and the signed identities above, the spectral
+pair has identical mean trace-free spatial stress but
+\[
+ \Delta\left\langle\int d^3x\,
+          \operatorname{tr}_s\widehat T\right\rangle
+ =-\frac{6 F k^2(1-2\beta)}{1-4\beta}\ne0 .
+\]
+The mean pressure therefore differs even though the complete
+total-energy distribution agrees. A pressure-sensitive record
+is not by itself a physical inconsistency.
 
 Matching the four normal means is not the same as matching all ten
-mean stress components. A countercontrol at leading order is useful.
+mean stress components. One record illustrates why this distinction matters.
 Suppose the quadrature grid is uniform and covariant under a
 transitive finite translation group. Consider the uniform
 pure-trace prepoint record $\xi_{{\rm tr},x}=t\sqrt{h_x}$ with zero
@@ -986,7 +1174,7 @@ Section~\ref{sec:effect} gives
                            \operatorname{tr}_{s}\widehat T_x).
 \]
 Here $\operatorname{tr}_{s}\widehat T$ denotes the spatial stress
-trace; $3\widehat e-\operatorname{tr}_{s}\widehat T=2Y+6U$ is
+trace. The combination $3\widehat e-\operatorname{tr}_{s}\widehat T=2Y+6U$ is
 multiplication. Whenever the chosen compact support contains this
 record, this is an allowed positive scalar law for which all fixed
 all-ten-mean-matched pairs have no order-$r$ trace contrast.
@@ -996,7 +1184,7 @@ intersection case of the leading-effect criterion
 \eqref{eq:convex-criterion}, with the source span enlarged to
 include all the mean stress components.
 
-\paragraph{What does the scalar obstruction exclude?}
+\subsection{What does the scalar obstruction exclude?}
 For fixed step on a bounded incoming region of positive volume,
 the kernel into the joint record and outgoing space is
 Hilbert--Schmidt by the quartic envelope (or the joint envelope
@@ -1032,8 +1220,8 @@ pairing with $s>0$ and $sE_r+C=I_2$ satisfies
       \ \ge\ \eta_r\ \ge\ c'\sqrt{\epsilon}.
 \]
 For $[X]_0=X-\tr(X)I_2/2$, the expansion
-$E_r=I_2+2r V^* B_\nu V+r b_\nu I_2+O(r^{3/2})$
-shows that a regular correction must cancel
+$E_r=I_2+2r V^* B_\nu V+2r d_\nu I_2+O(r^{3/2})$
+with $d_\nu=\int d_\xi\,d\nu$ shows that a regular correction must cancel
 $2r[V^*B_\nu V]_0$ to first order. A common scalar adjustment of
 order $r$ does not cancel this traceless term.
 
@@ -1041,7 +1229,7 @@ The bare kernel is not the most general positive completion.
 For example, on compact smooth inputs an incoming multiplier
 $\exp[-r B_\nu(q)]$ removes the displayed leading nonscalar
 term. On the fixed finite code, $E_r=I_2+O(r)>0$ for small
-$r$; the amplitudes $A_\xi V E_r^{-1/2}$ define an exactly
+$r$. The amplitudes $A_\xi V E_r^{-1/2}$ define an exactly
 trace-preserving instrument from the specified code into the
 ordinary outgoing space, with the tilted measure $\nu$.
 Its output need not remain in the code. Indeed the integrated
@@ -1052,6 +1240,124 @@ full-Hilbert-space inverse, or a derivation of the physical
 transition law. Trace preservation of the modified instrument
 alone does not establish the intended quantum generator.
 
+\subsection{A conditional test of spatial stress calibration}\label{sec:cal}
+Trace preservation alone does not determine what the metric record
+measures. In the Newtonian model of Layton et al.\
+\cite[Sec.~7.2, Eqs.~(7.13)--(7.15)]{layton}, the Poisson source
+contains a conditional mean mass density and a noise term.
+That model illustrates the role of a source calibration. It does
+not imply a relativistic pressure equation for our instrument.
+
+Here is a separate, testable requirement. For the prepoint slice put
+$\overline G_{\rm s}=\sum_x h_x\operatorname{tr}_s G_x$ and
+$\Pi=\sum_x h_x\operatorname{tr}_s\widehat T_x$.
+If the average spatial record is to track the canonical incoming
+spatial stress up to a common drift, then any two states with the
+same normal means must satisfy
+\begin{equation}\label{eq:calibration}
+ \Delta\mathbb E_{\rm rec}[\overline G_{\rm s}]
+          =\kappa\,\Delta\langle\Pi\rangle+o(1).
+\end{equation}
+We will test this additional premise on a \emph{different} pair
+from the one used for Eq.~\eqref{eq:headline}.
+
+Use the construction of Section~\ref{sec:cap}, now with
+\[
+ \ell_{\rm cal}(b)=\sum_f Q(b,f)
+    -\frac{3m^2+3k^2/2}{u_*}\,[b(q_c)-b(0)] .
+\]
+The six axial profiles of Section~\ref{sec:sep} give
+$\ell_{\rm cal}(Y_x)=6k^2$, $\ell_{\rm cal}(U_x)=-3k^2/2$
+and $\ell_{\rm cal}(S_x^{\rm TF})=0$ at every site and under
+translations. This functional annihilates constants.
+The same finite spectral construction gives two states with
+identical energy-block densities and common normal means.
+The calibration pair may use a different $e_0$ and spectral cutoff
+from the normalization pair.
+Write $F_{\rm cal}>0$ for the resulting Riesz factor and
+$\mathsf P_\xi=\sum_x P_{\xi,x}$, where $P_{\xi,x}$ denotes
+$P_x$ for the point law at $\xi$. Then
+\begin{equation}\label{eq:sign}
+ \Delta\langle B_\xi\rangle=F_{\rm cal}c k^2\mathsf P_\xi,\qquad
+ \Delta\langle\Pi\rangle=-3F_{\rm cal}k^2 .
+\end{equation}
+Indeed, in the multiplier of Section~\ref{sec:effect} the coefficient
+of $Z_{\xi,x}$ cancels, while $2(6\beta-1)+3(1-4\beta)=1$.
+For the second identity use $3\widehat e-\operatorname{tr}_s
+\widehat T=2Y+6U$.
+
+Let $V_{\rm cal}$ embed a fixed finite spectral input space containing
+these states. Write $G_\xi=V_{\rm cal}^*A_\xi^*A_\xi V_{\rm cal}$
+and $E_{\rm cal}=\int G_\xi\,d\nu$. The common inverse-square-root
+correction gives the effect density
+\begin{align*}
+ E_{\rm cal}^{-1/2}G_\xi E_{\rm cal}^{-1/2}
+ &= I+2r V_{\rm cal}^*(B_\xi-B_\nu)V_{\rm cal}\\
+ &\quad +2r(d_\xi-d_\nu)I+O(r^{3/2})
+\end{align*}
+with respect to $\nu$, where $d_\xi$ is the scalar in the amplitude
+expansion of Section~\ref{sec:cap} and $d_\nu$ its average.
+The remainder is uniform in operator norm by finite dimensionality.
+Centering Eq.~\eqref{eq:sign} and integrating against $\mathsf P_\xi$
+gives
+\[
+ \frac{\Delta\mathbb E_{\rm rec}[\mathsf P_\xi]}{r}
+  =2F_{\rm cal}c k^2\operatorname{Var}_\nu(\mathsf P_\xi)+O(\sqrt r).
+\]
+In the prepoint slice,
+$\mathsf P_\xi=\kappa r(\overline G_{\rm s}+\beta G_0/a)$.
+The constant offset cancels because the corrected probabilities
+each sum to one. Hence
+\[
+ \liminf_{r\downarrow0}\Delta\mathbb E_{\rm rec}[\overline G_{\rm s}]
+ \ \ge\ 0,\qquad
+ \kappa\Delta\langle\Pi\rangle=-3\kappa F_{\rm cal} k^2<0 .
+\]
+This holds even when the law varies with the step on a fixed
+compact support. The largest absolute calibration error of
+the two states is at least $3\kappa F_{\rm cal} k^2/2-o(1)$,
+including after any common drift subtraction. For the compact
+affine profiles use the cell-averaged orthonormal spatial Einstein
+trace. The bounded curvature remainder changes the scaled record
+by $O(r)$, whose contrast is $O(r^2)$ since the corrected effect
+density differs from $I$ by $O(r)$.
+
+The sign conclusion extends to a common record-independent completely
+positive input operation $\mathcal N_r$ on this finite space, with
+$\mathcal N_r^*(E_{\rm cal})=I$ and $\mathcal N_r\to{\rm id}$.
+Indeed its corrected effect density is
+$I+\mathcal N_r^*(G_\xi-E_{\rm cal})$, changing the centered contrast
+only by $o(r)$. Identity convergence follows if the corrected unread
+quantum channel, before any output recovery, tends to ordinary
+inclusion. To see this, $E_{\rm cal}=I+O(r)$ and exact completeness
+bound $\tr\mathcal N_r(\rho)$ uniformly for states. The divided bare
+channel tends uniformly on this finite input space to inclusion, so
+composing it with $\mathcal N_r$ differs from including
+$\mathcal N_r$ by $o(1)$. A trace-preserving output recovery leaves
+record probabilities unchanged but can undo an input rotation.
+Continuity only after recovery does not give the assumed convergence.
+
+Equation~\eqref{eq:calibration} is an additional physical hypothesis.
+The discussion of average and most likely paths in Ref.~\cite{owd}
+does not derive it for this corrected instrument. The restriction to a common input operation is essential.
+To see this explicitly, take a fixed compact prepoint law $\nu$
+under which $X=\mathsf P_\xi$ has mean $\bar X$ and variance $v>0$.
+Set $P_{\rm cal}=V_{\rm cal}^*\Pi V_{\rm cal}$ and
+\[
+ W_\xi=I+r\,\frac{X-\bar X}{v}\,\kappa^2 P_{\rm cal},
+ \qquad
+ \widetilde K_\xi=A_\xi V_{\rm cal}G_\xi^{-1/2}W_\xi^{1/2}.
+\]
+Both matrices under the square roots are uniformly positive for
+small $r$. Direct multiplication gives
+$\widetilde K_\xi^*\widetilde K_\xi=W_\xi$,
+$\int W_\xi\,d\nu=I$ and
+$\int XW_\xi\,d\nu=\bar X I+r\kappa^2P_{\rm cal}$.
+Thus a record-dependent change can enforce the contrast
+\eqref{eq:calibration} exactly. It fixes no absolute drift and
+provides no action-based derivation of the new amplitudes.
+
+\section{From the ordinary trace to gravitational constraints}\label{sec:reduction}
 Equation~(4) of Ref.~\cite{owd} explicitly permits a
 configuration-dependent normalization factor and leaves the
 terminal boundary data implicit. Appendix~E of that reference
@@ -1061,31 +1367,35 @@ endpoint data and determinant factors. The present calculation
 does not test those different prescriptions. Its quantitative
 claim concerns a common scalar multiplying a record-only
 measure and the ordinary outgoing pairing. A genuine change
-of coordinates transports both the amplitudes and the pairing;
-omitting a Jacobian in a different direct slicing is not an
-invariant physical inconsistency.
+of coordinates transports both the amplitudes and the pairing.
+Omission of a Jacobian in another direct slicing can therefore
+produce an apparent discrepancy.
 
-\paragraph{Admissibility of the preparations.}
+\subsection{Admissibility of the preparations}
 The matched normal means are ordinary matter expectation
 values, not solutions of an operator gravitational constraint.
-In fact the code of Theorem~\ref{thm:cap} may be chosen with
-$\mathcal C\cap\ker(H_Q-e_0)=\{0\}$. Before spectral projection,
-each boosted real bump has a nonzero residual under $H_Q-e_0$:
-after undoing the boost its imaginary part is a nonzero
-multiple of its derivative along the constant mode. A nonzero
-compact bump cannot have that derivative identically zero.
-The two superpositions have disjoint residual supports, so
-$(H_Q-e_0)W$ is injective, where $W$ is the initial two-column
-packet isometry. With $P_{\rm eig}=\mathbf1_{\{e_0\}}(H_Q)$,
-compactness of the unit sphere in $\mathbb C^2$ gives
-$\inf_{\|v\|=1}\|(I-P_{\rm eig})Wv\|>0$. The bound persists on
-$V$ by the norm convergence in the spectral construction.
+In fact the code constructed in Theorem~\ref{thm:cap} satisfies
+$\mathcal C\cap\ker(H_Q-e_0)=\{0\}$. The auxiliary spanning vectors $u,v$ in the proof
+have disjoint energy supports. Each has weight both below and
+above $e_0$, since its mean is $e_0$ and its high band has
+positive weight. The pair $\psi_\pm$ itself has identical
+energy supports. Thus no nonzero
+linear combination is a sharp energy eigenstate at $e_0$.
 A sharp matter-only energy constraint would therefore exclude
 this code, rather than normalize it. Admissibility under the
 coupled gravitational constraints requires a different,
 physical state-space construction.
 
-\paragraph{The physical trace test.}
+For example, the canonical classical--quantum analysis in
+Ref.~\cite[Secs.~5.2.3--5.2.4]{constraints} imposes a condition
+on the hybrid density. Extracting a mean momentum constraint
+requires additional steps. A sharp operator constraint on matter
+alone would be a different assumption. More generally, group
+averaging provides examples where solving constraints changes the
+inner product \cite[Sec.~2]{marolf}. We use that distinction
+without assuming a group-averaging prescription for this theory.
+
+\subsection{The physical trace test}\label{sec:trace}
 Suppose the ordinary witness code admits a common injective
 linear lift $J:\mathbb C^2\to\mathcal H_{\rm in}^{\rm phys}$
 at the same initial geometry. Let $G=J^*J>0$, with the adjoint
@@ -1101,7 +1411,7 @@ physical trace on a lifted nonzero vector $v$ is
 In particular, if either ordinary basis vector $v_a$ of
 the witness code has physical ratio different from unity,
 completeness fails. Equality of both diagonal ratios does not
-establish it; the off-diagonal entries must agree as well.
+establish it. The off-diagonal entries must agree as well.
 The effect in physical orthonormal coordinates is
 $G^{-1/2}BG^{-1/2}$. Even its scalar normalization test cannot
 be evaluated until both $B$ and $G$ are specified.
@@ -1126,6 +1436,112 @@ off-shell branch velocities $(y-q_\pm)/\epsilon$ remain
 independent. Equality of the initial mean sources supplies
 neither these kernels nor the reduced pairing.
 
+\subsection{What would a gravitational reduction have to change?}
+\label{sec:transfer}
+
+The preceding equality $B=G$ can be tested perturbatively.
+Return to the \emph{normalization} pair of Theorem~\ref{thm:cap}.
+Write $E_r$ for the ordinary effect on this two-dimensional
+space after the common leading division, with
+$r=\sqrt\epsilon$. For a Hermitian $2\times2$ matrix $X$ write
+$[X]_0=X-\tfrac12\tr(X)I_2$. In the basis $\psi_+,\psi_-$ set
+$\Delta X=X_{++}-X_{--}$. We have
+\[
+ E_r=I_2+rD_r+O(r^{3/2}),\qquad
+ \Delta D_r=2Fck^2\int Z_\xi\,d\nu\ \ge\ 2Fck^2 Z_*>0 .
+\]
+Here $D_r$ is bounded even when the record law varies with the step.
+
+\begin{proposition}[First-order comparison of traces]\label{prop:transfer}
+Suppose both inputs and their superpositions admit the same linear
+lift at the chosen geometry. In the ordinary code coordinates
+suppose the physical input Gram matrix and the pulled-back outgoing
+effect take the form
+\[
+ G_r=I_2+rH_r+o(r),\qquad
+ B_r/\lambda_r=E_r+rL_r+o(r),\qquad \lambda_r>0 ,
+\]
+where $H_r,L_r$ are bounded Hermitian matrices and remainders are
+in operator norm. Then
+\begin{equation}\label{eq:transfer}
+ \inf_{b>0}\ \sup_{v\ne0}
+ \left| b\,\frac{v^*B_r v}{v^*G_r v}-1\right|
+   =r\,\big\|[D_r+L_r-H_r]_0\big\|+o(r).
+\end{equation}
+In particular, reducing this defect to $o(r)$ requires
+\begin{align*}
+ \Delta(L_r-H_r)&=-2Fck^2\int Z_\xi\,d\nu+o(1),\\
+ (L_r-H_r)_{+-}&=-(D_r)_{+-}+o(1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Put $Q_r=G_r^{-1/2}(B_r/\lambda_r)G_r^{-1/2}$. Its extremal
+eigenvalues $\lambda_+,\lambda_-$ bound all the quotients after
+division by $\lambda_r$, with both endpoints attained. They are
+positive for sufficiently small $r$. Balancing the endpoint errors
+gives $(\lambda_+-\lambda_-)/(\lambda_++\lambda_-)$.
+Now $G_r^{-1/2}=I_2-rH_r/2+o(r)$, so
+$Q_r=I_2+r(D_r+L_r-H_r)+o(r)$ without a commutation assumption.
+The half-width of the spectrum of a Hermitian two-dimensional
+matrix is the norm of its traceless part. Its use here, with
+$\tr Q_r=2+O(r)$, proves Eq.~\eqref{eq:transfer}.
+\end{proof}
+
+Thus a purely scalar change or a change of order $o(\sqrt{\epsilon})$
+in the relative effect cannot remove this obstruction. A contribution
+of order $\sqrt{\epsilon}$ from the input pairing can matter as much
+as one from the transition law or the final trace. For instance,
+$G_r=E_r$, $B_r=E_r$ satisfies the trace identity algebraically.
+This example supplies no gravitational derivation of either matrix.
+Even exact scalar normalizability leaves the absolute normalization
+of the physical map to be checked. If the lift is absent, singular
+or has a different leading comparison, a trace test must be formulated on the admitted
+space itself. The expansion gives no bound there.
+
+\subsection{Boundary data, conservation and the missing calculation}
+Appendix~E of Oppenheim and Sajjad \cite{os} discusses the metric
+and extrinsic curvature data for stochastic metric histories.
+Appendix~F decomposes a conserved stress into scalar, vector and
+tensor parts. For example, with $T_{00}=\rho$ and
+$T_{0i}=\partial_i q+q_i$ there, conservation gives
+$\dot\rho=\nabla^2q$. Solving for $q$ by an inverse Laplacian
+requires a separate treatment of the zero mode on our torus.
+More basically, for the scalar action in this paper the continuum
+identity before using the field equations is
+\[
+ \nabla^a T_{ab}
+ =\sum_s(\Box_g\phi_s-\partial_{\phi_s}U)\nabla_b\phi_s .
+\]
+It follows by differentiating $T_{ab}$ and commuting second
+derivatives of each scalar. The right-hand side need not vanish
+on either interpolated branch. In perturbative quantum field theory on curved spacetime,
+Hollands and Wald \cite[Theorem~5.3(4), Eqs.~(151)--(152)]{hw}
+derive both stress conservation and a Ward identity for time-ordered
+insertions under their axioms T1--T10 and T11b. The latter includes
+variations of the other insertions. Here one would have to derive
+the corresponding contact terms on both branches, including the
+variation of the squared stress and any boundary contributions.
+Discarding equation-of-motion insertions path by path would change
+the integral. Exact diffeomorphism symmetry of the finite regulator
+has not been assumed.
+
+The calculation needed for a physical test is therefore specific.
+One must construct the constrained input and its inner product,
+integrate the coupled branches with their common reduced metric
+measure, and pair the physical outgoing states. If both witnesses
+survive, evaluate both unnormalized forms $q_X(v)=v^*Xv$,
+$X=B,G$, on $e_+,e_-,e_++e_-,e_++i e_-$ in the witness basis.
+Writing $s_X=q_X(e_+)+q_X(e_-)$, polarization gives
+\[
+ 2X_{+-}=q_X(e_++e_-)-s_X+i\bigl[s_X-q_X(e_++i e_-)\bigr].
+\]
+The four ratios $q_B/q_G$ alone do not reconstruct the two matrices.
+If all four ratios equal one, they do certify $B=G$ on this span
+by polarization of $B-G$. To compare the separate corrections in
+Eq.~\eqref{eq:transfer}, one needs the input norms as well.
+A metric mode covariance alone supplies neither matrix.
+
+\subsection{Endpoint variations}
 The endpoint distinction is substantive. At fixed embedding
 and metric, a shared terminal field displacement $w_f$ gives
 the boundary coefficient from the two minimal scalar phases
@@ -1142,7 +1558,7 @@ of $\partial_b\delta\phi_s$. Its final surface flux density is
  n_b(2Z^{ab}-g^{ab}\tr_g Z)\partial_a\phi_s .
 \]
 Thus the boundary coefficient of the shared displacement is
-$i(\pi_{+,s}-\pi_{-,s})+p^R_{+,s}+p^R_{-,s}$; the real
+$i(\pi_{+,s}-\pi_{-,s})+p^R_{+,s}+p^R_{-,s}$. The real
 fluxes add. For the integrated affine action the displacement
 of each path is $(t/\epsilon)w$ when $y$ is changed by $w$.
 Writing $L_\sigma$ for its spatially regulated branch
@@ -1155,7 +1571,7 @@ fixed-metric variation is
  \right]\cdot w .
 \]
 The surface flux projected onto retained modes supplies the
-first term; the second is generally nonzero on the off-shell
+first term. The second is generally nonzero on the off-shell
 paths. In the ordinary coordinates a metric variation at fixed
 $y$ has $w_f=0$. A metric-dependent identification can change
 both the endpoint constraint and its density. For instance a
@@ -1164,71 +1580,78 @@ $(\delta m_g)\delta(C_g)+m_g\nabla\delta(C_g)\cdot\delta C_g$.
 Without the physical endpoint data these contributions cannot
 be inferred from the ordinary trace calculation.
 
-\paragraph{Conclusions.}
-The qualitative ordinary-endpoint normalization problem was
-identified in Ref.~\cite{owd}. Our result is a quantitative
-test within a specified prescription: the convex criterion
-selects fixed source-matched preparations, and the Einstein
-calculation gives an explicit separator, a sharp rate on a
-fixed spectral code and a terminal obstruction without
-intermediate projections. The compact-law results are at
-fixed spatial regulator and $\beta<1/4$; at $\beta=1/4$ the
-constant-profile subtraction is singular and $d=0$ removes
-the normal coercive term. The unrestricted Einstein flat law
-has its own joint coercivity argument. Theorem~\ref{thm:product}
-excludes uniform convergence of both traces to unity near the
-initial time along the stated histories; pointwise convergence
-at fixed positive duration is a separate question.
+\section{Conclusions}
+For the direct Einstein--matter slices studied here, matching the
+mean normal sources and even every energy-block density leaves a
+trace contrast of order $\sqrt{\epsilon}$. The finite spectral
+construction locates that contrast in the normal residual.
+There is no need to test increasingly energetic states as the
+time step shrinks. The regulator and the support bound are fixed,
+and the states may depend on both.
 
-The classical metric boundary data and conserved-source
-reduction of Ref.~\cite{os}, Appendices~E and F, concern the
-stochastic metric and its linearized modes. To transfer the
-ordinary obstruction to a physical instrument would require
-a common constrained input identification, its reduced
-transition weight and its outgoing trace pairing. A local
-measurement claim would additionally require independent
-regional preparations and a causally compositional record
-instrument. None follows from matching global normal means.
-Whether a consistently normalized physical Einstein--matter
-coupling can entangle separated laboratories remains open.
+Three limits matter. First, the compact-law theorem assumes
+$\beta<1/4$. At equality the subtraction isolating the normal
+residual becomes singular and $d=0$. Second, the flat record
+calculation uses a separate joint estimate. Third, the product
+bound excludes uniform convergence to unit trace near the initial
+time on the stated synchronous histories. It leaves convergence
+at fixed positive duration open.
 
-\section*{Research methodology and AI assistance}
-This work was developed in a collaborative workflow using ChatGPT
-(OpenAI), organized by the author into a coordinating role, three
-research roles and a separate internal reviewing role. The tools
-contributed substantively to the formulation of mathematical questions,
-development and checking of derivations and proofs, implementation of
-numerical controls, interpretation of results, and drafting and revision
-of the manuscript. Separate conversations within the same platform performed the internal
-checks. They may share systematic errors. The coordinating assistant
-used Codex (GPT-6) during manuscript integration. The exact model
-versions used in earlier conversations were not consistently recorded.
-The author has completed a scientific review of this version.
+The remaining gravitational question is whether the physical
+constraint reduction admits the pair and supplies the relative
+correction required in Eq.~\eqref{eq:transfer}. A different
+measure, kinetic action or endpoint space can change that
+calculation. Even an exactly complete operator correction can
+miss the extra source condition \eqref{eq:calibration}.
+Testing entanglement would further require independent regional
+preparations and a causal instrument for the accessible records.
+The present results leave that question open.
 
+\small
+\paragraph{Research methodology and AI assistance.}
+The author used ChatGPT (OpenAI) for research, derivation, numerical
+checks, literature searches, interpretation and drafting. Separate
+conversations were assigned coordination, research, literature and
+internal review roles. These checks may share systematic errors.
+The coordinating assistant used Codex (GPT-6) for integration.
+Earlier model versions were not consistently recorded. The author
+reviewed this revision after the internal review of v0.2.
+This research note has not undergone external peer review.
 
-\section*{Acknowledgments}
+\paragraph{Acknowledgments.}
 I acknowledge the support of my family.
 
-\section*{Competing interests}
+\paragraph{Competing interests.}
 The author declares no competing interests.
 
-\section*{Data availability}
-The main results are analytical. The repository for Research Note v0.1
-includes the source of this note, selected derivations, code for the
-symbolic and numerical checks, and instructions for reproducing them.
-It is available at \url{https://github.com/Taiantuia/cq-gravity-normalization}.
-
+\paragraph{Data availability.}
+The \href{https://github.com/Taiantuia/cq-gravity-normalization}{public repository} contains the manuscript source,
+selected derivations and reproducible checks. The \href{https://github.com/Taiantuia/cq-gravity-normalization/tree/31901caffc2727ffb8ebb23f469845ea2f154b43}{earlier version} remains available.
 
 \clearpage
-\begin{thebibliography}{9}
+\small
+\begin{thebibliography}{99}
 \raggedright
-\bibitem{owd} J. Oppenheim and Z. Weller-Davies, \emph{Covariant Path Integrals for Quantum Fields Backreacting on Classical Space-Time}, Phys. Rev. X \textbf{16}, 031007 (2026), Sec.~VII and Apps.~C,E, \href{https://doi.org/10.1103/2rcd-dzcf}{doi:10.1103/2rcd-dzcf}.
-\bibitem{wd} Z. Weller-Davies, \emph{Classical-quantum dynamics with applications to gravity}, UCL doctoral thesis (2024), Sec.~8.5, \href{https://discovery.ucl.ac.uk/id/eprint/10193630/}{UCL Discovery}.
-\bibitem{pan} E. Panella, \emph{New insights on classical-quantum gravitational backreaction}, UCL doctoral thesis (2025), Eqs.~(2.72)--(2.73), \href{https://discovery.ucl.ac.uk/id/eprint/10212594/}{UCL Discovery}.
+\setlength{\itemsep}{3pt}
+\bibitem{ozawa} M. Ozawa, \emph{Quantum measurement, information, and completely positive maps}, in \emph{Quantum Communication, Computing, and Measurement 3}, eds. P. Tombesi and O. Hirota (Kluwer/Plenum, 2001), pp.~97--106, \href{https://arxiv.org/abs/quant-ph/0107090}{arXiv:quant-ph/0107090}.
+\bibitem{mensky} M. B. Mensky, \emph{Continuously measured systems, path integrals and information}, Int. J. Theor. Phys. \textbf{37}, 273 (1998), \href{https://arxiv.org/abs/quant-ph/0007089}{arXiv:quant-ph/0007089}.
 \bibitem{phase} J. Oppenheim and Z. Weller-Davies, \emph{Path integrals for classical-quantum dynamics}, \href{https://arxiv.org/abs/2301.04677v2}{arXiv:2301.04677v2} (2025).
+\bibitem{owd} J. Oppenheim and Z. Weller-Davies, \emph{Covariant Path Integrals for Quantum Fields Backreacting on Classical Space-Time}, Phys. Rev. X \textbf{16}, 031007 (2026), Sec.~VII and Apps.~C,E, \href{https://doi.org/10.1103/2rcd-dzcf}{doi:10.1103/2rcd-dzcf}.
+\bibitem{feynman} R. P. Feynman, \emph{Space-time approach to non-relativistic quantum mechanics}, Rev. Mod. Phys. \textbf{20}, 367 (1948), \href{https://doi.org/10.1103/RevModPhys.20.367}{doi:10.1103/RevModPhys.20.367}.
+\bibitem{tambini} U. Tambini, C. Presilla and R. Onofrio, \emph{Dynamics of quantum collapse in energy measurements}, Phys. Rev. A \textbf{51}, 967 (1995), \href{https://doi.org/10.1103/PhysRevA.51.967}{doi:10.1103/PhysRevA.51.967}.
+\bibitem{wd} Z. Weller-Davies, \emph{Classical-quantum dynamics with applications to gravity}, UCL doctoral thesis (2024), Sec.~8.5, \href{https://discovery.ucl.ac.uk/id/eprint/10193630/}{UCL Discovery}.
+\bibitem{nordstrom} J. Oppenheim, A. Russo and Z. Weller-Davies, \emph{Diffeomorphism invariant classical-quantum path integrals for Nordstrom gravity}, \href{https://arxiv.org/abs/2401.05514}{arXiv:2401.05514} (2024).
+\bibitem{pan} E. Panella, \emph{New insights on classical-quantum gravitational backreaction}, UCL doctoral thesis (2025), Eqs.~(2.72)--(2.73), \href{https://discovery.ucl.ac.uk/id/eprint/10212594/}{UCL Discovery}.
 \bibitem{carmeli} C. Carmeli, T. Heinosaari, J. Schultz and A. Toigo,
 \emph{Probing quantum state space: Does one have to learn everything to learn something?}, Proc. R. Soc. A \textbf{473}, 20160866 (2017),
 \href{https://doi.org/10.1098/rspa.2016.0866}{doi:10.1098/rspa.2016.0866}.
+\bibitem{michael} M. H. Michael, M. Silveri, R. T. Brierley, V. V. Albert, J. Salmilehto, L. Jiang and S. M. Girvin, \emph{New class of quantum error-correcting codes for a bosonic mode}, Phys. Rev. X \textbf{6}, 031006 (2016), \href{https://doi.org/10.1103/PhysRevX.6.031006}{doi:10.1103/PhysRevX.6.031006}.
+\bibitem{gk} O. Gunnarsson and E. Koch, \emph{Discrete Hubbard--Stratonovich transformations for systems with orbital degeneracy}, Phys. Lett. A \textbf{235}, 530 (1997), \href{https://arxiv.org/abs/cond-mat/9707035}{arXiv:cond-mat/9707035}.
+\bibitem{modes} I. Marvian and R. W. Spekkens, \emph{Modes of asymmetry: The application of harmonic analysis to symmetric quantum dynamics and quantum reference frames}, Phys. Rev. A \textbf{90}, 062110 (2014), \href{https://doi.org/10.1103/PhysRevA.90.062110}{doi:10.1103/PhysRevA.90.062110}.
+\bibitem{layton} I. Layton, J. Oppenheim, A. Russo and Z. Weller-Davies, \emph{The weak field limit of quantum matter back-reacting on classical spacetime}, JHEP \textbf{08} (2023) 163, \href{https://doi.org/10.1007/JHEP08(2023)163}{doi:10.1007/JHEP08(2023)163}.
+\bibitem{constraints} J. Oppenheim and Z. Weller-Davies, \emph{The constraints of post-quantum classical gravity}, JHEP \textbf{02} (2022) 080, \href{https://doi.org/10.1007/JHEP02(2022)080}{doi:10.1007/JHEP02(2022)080}.
+\bibitem{marolf} D. Marolf, \emph{Group averaging and refined algebraic quantization: Where are we now?}, \href{https://arxiv.org/abs/gr-qc/0011112}{arXiv:gr-qc/0011112} (2000).
 \bibitem{os} J. Oppenheim and M. Sajjad, \emph{Stochastic degrees of freedom in postquantum classical gravity}, Apps.~E,F, \href{https://arxiv.org/abs/2605.05375v2}{arXiv:2605.05375v2} (2026).
+\bibitem{hw} S. Hollands and R. M. Wald, \emph{Conservation of the stress tensor in perturbative interacting quantum field theory in curved spacetimes}, Rev. Math. Phys. \textbf{17}, 227 (2005), \href{https://doi.org/10.1142/S0129055X05002340}{doi:10.1142/S0129055X05002340}.
 \end{thebibliography}
 \end{document}

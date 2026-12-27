@@ -1,8 +1,14 @@
 # How the research was conducted
 
-Haotian Zhou organized a collaboration across separate ChatGPT conversations. A coordinating conversation integrated contributions. Three research conversations explored models, derived bounds, exchanged objections and wrote computational checks. A fourth conversation was assigned to scrutinize proofs and challenge the proposed scope. The manuscript describes the extent of AI assistance, including drafting, the use of Codex during integration and incomplete records of earlier model versions.
+Haotian Zhou organized a collaboration across separate ChatGPT conversations. A coordinating conversation integrated contributions. Three research conversations explored models, derived bounds, exchanged objections and wrote computational checks. A separate conversation scrutinized proofs and challenged the proposed scope. A literature researcher subsequently joined the collaboration. The manuscript describes the extent of AI assistance, including drafting, the use of Codex during integration and incomplete records of earlier model versions.
 
-Separate roles made it possible to compare different derivations of a question. Shared tools, common model families and access to one another's results can produce correlated errors. A second derivation can help detect a mistake, while a repeated run of the same implementation checks reproducibility. The author completed a scientific review of Research Note v0.1. The note has not undergone external peer review.
+Separate roles made it possible to compare different derivations of a question. Shared tools, common model families and access to one another's results can produce correlated errors. A second derivation can help detect a mistake, while a repeated run of the same implementation checks reproducibility. The author reviewed v0.1 and v0.2.1. The note has not undergone external peer review.
+
+## Revision history
+
+The integrated v0.2 received an internal mathematical review. The reviewer checked the oscillator comparison, the finite-energy construction, the calibration argument and the comparison of physical traces. The author reviewed v0.2.1 after clarifications about labelled mixtures, measurement statistics and the reconstruction of two quadratic forms. The scientific text from the abstract through the conclusions is unchanged from that author-reviewed revision.
+
+The [earlier public note](https://github.com/Taiantuia/cq-gravity-normalization/tree/31901caffc2727ffb8ebb23f469845ea2f154b43) and its original example remain available. The notes and review extracts below record the earlier reasoning. Their oscillator states differ from the phase pair in Section 3 of v0.2.1.
 
 ## Reading the record
 
@@ -13,7 +19,7 @@ The manuscript gives the integrated argument. The selected working notes preserv
 * C126 connects the leading expansion to a finite-dimensional separation problem.
 * [D147](review/oscillator.md) checks a stationary-record expansion, including the translation remainder. [D148](review/technical-audit.md) examines the general criterion, gravity proofs and scope of an earlier draft. The two accounts of the oscillator quadrature describe the same internal check.
 
-The notes and reports are selected extracts. The discussion is an edited reconstruction of scientific exchanges. Administrative exchanges, contact details, individual conversation histories and build infrastructure have been omitted. The mathematical argument in v0.1 is unchanged from the manuscript dated 3 December 2026.
+The notes and reports are selected extracts. The discussion is an edited reconstruction of scientific exchanges. Administrative exchanges, contact details, individual conversation histories and build infrastructure have been omitted. The present manuscript takes precedence where its assumptions or notation differ.
 
 ## Computation
 

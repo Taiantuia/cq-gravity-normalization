@@ -1,24 +1,31 @@
 # Scalar normalization in classical–quantum gravity
 
-**Research Note v0.1 · December 2026 · Haotian Zhou, Independent Researcher**
+**Research Note v0.2.1 · 27 December 2026 · Haotian Zhou, Independent Researcher**
 
-This preliminary note shares the derivations and computational checks for independent scrutiny. The author has completed an internal scientific review. The note has not undergone external peer review. A fuller manuscript is planned, with a broader literature review and further discussion of the physical implications.
+[Read the paper (PDF)](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Methods and review](METHODS.md) · [Earlier version](https://github.com/Taiantuia/cq-gravity-normalization/tree/31901caffc2727ffb8ebb23f469845ea2f154b43)
 
-[Comments, corrections and independent checks are welcome.](https://github.com/Taiantuia/cq-gravity-normalization/issues)
+Can a single choice of weights for classical metric histories make their probabilities sum to one for every quantum state? We test this question for a direct time slicing of a squared Einstein–stress residual with ordinary matter endpoints.
 
-[Read the research note](manuscript/normalization.pdf) · [LaTeX source](manuscript/normalization.tex) · [Research discussion](DISCUSSION.md) · [Methods and review](METHODS.md)
+The author has reviewed this revision. It has not undergone external peer review. [Comments, corrections and independent checks are welcome.](https://github.com/Taiantuia/cq-gravity-normalization/issues)
 
-Can a common scalar make the total probability equal to one for every input state? We test a specific way of discretizing a classical–quantum path integral. The Einstein–matter example uses four regulated scalar fields, ordinary matter endpoints and a squared Einstein residual.
+## Main result
 
-## What the bound says
-
-Fix the spatial regulator, a compact set of rescaled records and $\beta<1/4$ as in Theorem 1. One can choose two preparations with equal pointwise mean energy density and vanishing mean currents **before choosing the record measure**. If their integrated output traces are $T_+$ and $T_-$, then for every sufficiently small step and every admissible positive measure,
+For a fixed spatial regulator, a fixed compact set of rescaled records and $\beta<1/4$, Theorem 1 constructs two preparations **before choosing the positive record measure**. At every spatial point, the mean energy densities agree and the mean currents vanish. If $T_+$ and $T_-$ are the integrated trace weights, every admissible measure gives, for sufficiently small step $\epsilon$,
 
 $$
 \inf_{b>0}\max_{j=\pm}|bT_j-1|\ge C\sqrt{\epsilon}.
 $$
 
-The constant may depend on the fixed regulator and support. The conclusion covers the scalar normalization and endpoint pairing specified in the paper. Physical admission of the preparations, the gravitational measure and the outgoing physical pairing remain open. A decision about gravitationally generated entanglement requires further work.
+With quadratic lower confinement, Theorem 2 gives two pure states below a fixed energy cutoff. They assign identical probabilities to every measurement whose effects commute with total energy, including within degenerate eigenspaces. Their mean pressures can differ. The discrepancy concerns the **total** weight after summing over outcomes.
+
+## What changed since v0.1
+
+- Section 3 compares direct time slicing and a canonical energy measurement using the same three record weights.
+- Section 6 proves the stronger energy-block statement and gives a sharp rate for a specified metric interpolation.
+- Section 9.3 asks whether a trace-preserving correction also reproduces a stipulated spatial stress response. It shows why allowing record-dependent corrections matters.
+- Section 10 gives a conditional test for transferring the result to a physical gravitational inner product. The required constrained preparations, reduced measure and outgoing trace remain open.
+
+The short-history result in Section 7 uses a stronger confinement assumption and a shrinking elapsed time. The paper does not settle whether a consistent classical Einstein–matter interaction can generate entanglement.
 
 ## Reproduce the reduced checks
 
@@ -31,16 +38,16 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 .venv/bin/python examples/stationary_record.py
 ```
 
-The six test modules contain 22 checks. For the final script expect a stationary record near 0.540902. The scaled trace contrast approaches 0.099745. The last step in the script gives about 0.096033. The optimal scalar error has half the leading contrast coefficient because the sum of the two divided traces tends to two.
+The nine test modules contain 34 checks. The example uses a stationary record near 0.540902. For the phase pair in Section 3.3, the optimal scalar error divided by the time step approaches 2.518304. The last column reproduces the v0.1 signed trace contrast divided by the step, which approaches 0.099745 for a different pair. These two columns use different observables as well as different preparations.
 
 | Question | Derivation or review | Executable check |
 |---|---|---|
 | When does one pair separate a whole family of record laws? | [Finite-source criterion](notes/finite-source.md) | [General kernel](tests/test_agent_c126_general_residual.py), [convex criterion](tests/test_agent_d_d141_general_residual.py) |
 | What happens when the first coefficient vanishes? | [Velocity dimension](notes/energy-records.md), [remainder estimate](review/oscillator.md) | [Stationary record](examples/stationary_record.py) |
 | How do the normal and spatial stress terms differ? | [Flat spatial measure](notes/spatial-effect.md), [ten stress means](notes/stress-means.md) | [Normal residual](tests/test_dirb_b_b158_normal_separator.py), [spatial effect](tests/test_dirb_b_b96_flat_subquarter_spatial_effect.py) |
-| Can one keep preparations in a finite spectral band? | [Paper, Section 5](manuscript/normalization.pdf), [technical review](review/technical-audit.md) | [Moment corrections](tests/test_dirb_b_b188_affine_spectral_rate.py), [pure code](tests/test_dirb_b_b189_pure_spectral_code.py) |
+| Can one keep preparations in a finite spectral band? | [Paper, Section 6](manuscript/normalization.pdf), [technical review](review/technical-audit.md) | [Moment corrections](tests/test_dirb_b_b188_affine_spectral_rate.py), [pure code](tests/test_dirb_b_b189_pure_spectral_code.py) |
 
-The computations check reduced examples and identities. The analytic proofs and their hypotheses are in the paper. The short-history theorem uses shrinking elapsed time.
+The three additional modules check the [oscillator comparison](tests/test_energy_readout.py), [physical trace and calibration](tests/test_trace_comparison.py) and [measurement statistics and polarization](tests/test_measurement_statistics.py). These are reduced checks. The analytical proofs and hypotheses are in the paper. The [research discussion](DISCUSSION.md), notes and review extracts document earlier stages.
 
 ## Build the paper
 
